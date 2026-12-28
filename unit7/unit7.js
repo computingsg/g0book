@@ -16,7 +16,7 @@ function chart(points, { names, xl, yl, under = [], over = [], onpress, label, x
 
 // ------------------------------------------------ 1 Fourteen names
 act('refute', {
-  t: 'Find the two that do not fit', dots: 2, book: '“Which two names show best that Hafiz is wrong?”',
+  t: 'Find the two that do not fit', dots: 2, ab: '“The door that does not open”', book: '“Which two names show best that Hafiz is wrong?”',
   p: 'A canteen has a machine that takes orders by voice. Today, it heard 13 words. People have ideas about its mistakes. For each idea, choose two words that show together that the idea is wrong.',
   build(work, api) {
     const W = [['rice', 1, 5200], ['egg', 1, 3600], ['coffee', 1, 4400], ['chicken', 1, 4700], ['noodles', 1, 3900], ['orange juice', 1, 3100], ['strawberry', 1, 2100], ['kueh', 0, 6], ['laksa', 0, 14], ['rojak', 0, 8], ['thosai', 0, 3], ['murtabak', 0, 5], ['chwee kueh', 0, 2]];
@@ -32,7 +32,7 @@ act('refute', {
 });
 
 act('hide', {
-  t: 'What does one number hide?', dots: 2, book: '“What one number can hide”, and puzzle 4', p: 'A company shows only the total. You have found the numbers for the large group. Work out the rest.',
+  t: 'What does one number hide?', dots: 2, ab: '“Good for whom?” and “Two updates”', book: '“What one number can hide”, and puzzle 4', p: 'A company shows only the total. You have found the numbers for the large group. Work out the rest.',
   build(work, api) {
     numbers(work, api, () => {
       const [what, a, b] = pick([['A machine reads house numbers', 'printed numbers', 'numbers painted by hand'], ['A machine names plants', 'photos in sunlight', 'photos in the shade'], ['A machine writes down what people say', 'adults', 'children'], ['A machine reads bus tickets', 'new tickets', 'folded tickets']]), n = int(6, 12) * 40, small = int(2, 5) * 10, big = n - small, rb = big - int(2, 9), rs = Math.round(small * (0.2 + Math.random() * 0.3)), pc = Math.round((rb + rs) / n * 100);
@@ -43,7 +43,7 @@ act('hide', {
 
 // ------------------------------------------------ 2 A sound is two numbers
 act('neighbours', {
-  t: 'Where do the voters disagree?', dots: 2, book: 'The star on the chart, and “Try it”',
+  t: 'Where do the voters disagree?', dots: 2, ab: '“One vote, three votes, five votes”', book: 'The star on the chart, and “Try it”',
   p: ['A machine knows three sounds of a band. Press anywhere on the chart to make a new sound. The nearest points vote.', 'Find a place where 1 voter and 3 voters give different answers. Then find a place where 3 and 5 disagree.'],
   build(work, api) {
     const names = ['drum', 'bell', 'shaker'], C = [[3, 3], [5.6, 6.6], [7.4, 3.2]]; let P, at, k; const found = new Set(), area = h('div.two'); work.append(area);
@@ -64,7 +64,7 @@ act('neighbours', {
 });
 
 act('votes', {
-  t: 'Count the votes', dots: 1, book: 'Puzzles 3 and 8', p: 'The nearest points stand in a row, and the closest one comes first. Only the first k may vote.',
+  t: 'Count the votes', dots: 1, ab: '“Two kinds of seeds”', book: 'Puzzles 3 and 8', p: 'The nearest points stand in a row, and the closest one comes first. Only the first k may vote.',
   build(work, api) {
     const area = h('div'); let streak = 0; work.append(area);
     function fresh() {
@@ -76,7 +76,7 @@ act('votes', {
 });
 
 act('features', {
-  t: 'Choose what it may measure', dots: 2, book: '“Whoever chooses the features”, and puzzle 6',
+  t: 'Choose what it may measure', dots: 2, ab: '“Which feature helps?”', book: '“Whoever chooses the features”, and puzzle 6',
   p: 'A machine should tell four kinds of balls apart. It knows 24 balls, and it gets only two numbers for each. Which two? Try at least three pairs. Then it is tested with 40 new balls.',
   build(work, api) {
     const K = ['table tennis', 'squash', 'golf', 'tennis'], D = [40, 40, 43, 67], M = [2.7, 24, 45.5, 58], F = { d: ['its width in mm', (c) => D[c] + bell() * 0.5, 80], m: ['its mass in g', (c) => M[c] + bell() * 1, 80], w: ['the day of the month when it was bought', () => int(1, 31), 40], s: ['how many scratches it has', () => Math.abs(Math.round(4 + bell() * 3)), 20] }, ids = Object.keys(F), make = (n) => range(4 * n).map((i) => ({ c: i % 4, v: Object.fromEntries(ids.map((f) => [f, F[f][1](i % 4)])) })), train = make(6), test = make(10), seen = new Map(), on = ['w', 's'], area = h('div'); work.append(area);
@@ -89,7 +89,7 @@ act('features', {
 
 // ------------------------------------------------ 3 Keep some back
 act('keep', {
-  t: 'Fill the envelope', dots: 1, book: '“Which six make the best test?”', p: 'Here are 24 recordings by Mei Ling and Danish, in the order in which they were made. Keep back six for the test. The machine will never see them before.',
+  t: 'Fill the envelope', dots: 1, ab: '“A fair test?” and “Draw by lot”', book: '“Which six make the best test?”', p: 'Here are 24 recordings by Mei Ling and Danish, in the order in which they were made. Keep back six for the test. The machine will never see them before.',
   build(work, api) {
     const S = ['drum', 'bell', 'shaker'], L = range(24).map((i) => ({ s: Math.floor(i / 8), w: i % 8 < 4 ? 'Mei Ling' : 'Danish' })), on = new Set(), area = h('div'); work.append(area);
     const draw = () => area.replaceChildren(h('div.cards', {}, L.map((x, i) => h('button', { type: 'button', 'aria-pressed': on.has(i), onclick: () => { on.has(i) ? on.delete(i) : on.add(i); draw(); } }, `${i + 1}. ${S[x.s]}`, h('br'), h('small', {}, x.w)))), h('p', {}, h('b', {}, `${on.size} of 6 in the envelope`)), row(btn('Is this a fair test?', check, '.main'), btn('Empty the envelope', () => { on.clear(); api.say(''); draw(); })));
@@ -111,7 +111,7 @@ act('byheart', {
 
 // ------------------------------------------------ 4 People it never met
 act('tally', {
-  t: 'Let Python count for each group', dots: 3, book: '“Let Python count”, “Try it” a, and puzzle 2', p: 'A 1 means right, and a 0 means wrong.',
+  t: 'Let Python count for each group', dots: 3, ab: '“Count each line” and “The program that forgets”', book: '“Let Python count”, “Try it” a, and puzzle 2', p: 'A 1 means right, and a 0 means wrong.',
   build(work, api) {
     const loop = (c) => (/for .+ in /.test(c) ? null : 'Let a loop do the counting. It should also work for a list with 8,000 results.');
     challenges(work, api, [
@@ -123,7 +123,7 @@ act('tally', {
 });
 
 act('invite', {
-  t: 'Whom do you ask next?', dots: 3, book: '“Then ask the people who are missing”',
+  t: 'Whom do you ask next?', dots: 3, ab: '“Who is missing?” and “Mistakes in one day”', book: '“Then ask the people who are missing”',
   p: ['A machine tells a clap from a snap. It has learned only from class 2C. You may ask six more people for one clap and one snap each. Whom do you ask?', 'Goal: for every group, at least 17 of 20 sounds should be right.'],
   build(work, api) {
     const G = [['Class 2C', 0, 0], ['Small children', -2.6, 2.7], ['People with gloves', 3.2, -3], ['A hall with an echo', 4.5, 2.5]], C = [[3.6, 4.4], [4, 7.3]], one = (gr, c) => ({ c, x: C[c][0] + G[gr][1] + bell() * 0.45, y: C[c][1] + G[gr][2] + bell() * 0.45 }), n = [0, 0, 0, 0], area = h('div'), out = h('div'); const base = range(16).map((i) => one(0, i % 2)); work.append(area, out);
@@ -135,7 +135,7 @@ act('invite', {
 
 // ------------------------------------------------ 5 A rule or a model?
 act('limits', {
-  t: 'Beat the machine with two limits', dots: 2, book: 'Hafiz’s rule, and “Try it”',
+  t: 'Beat the machine with two limits', dots: 2, ab: '“Three kinds of fruit” and “Look for the best limit”', book: 'Hafiz’s rule, and “Try it”',
   p: ['Here, you are the author of the rule: “If the pitch is high, it is a bell. If not, and if it is long, it is a drum. If not, it is a shaker.” What do “high” and “long” mean? Move the two limits until all 15 points are right.', 'Then test your rule and three neighbours with 200 new sounds.'],
   build(work, api) {
     const names = ['drum', 'bell', 'shaker'], C = [[7.2, 3], [4.6, 7.4], [2.6, 2.8]]; let P, hi = 5, lo = 5; const area = h('div'), out = h('div'), make = (n, s) => range(n).map((i) => ({ c: i % 3, x: C[i % 3][0] + bell() * s, y: C[i % 3][1] + bell() * s })), rule = (p) => (p.y >= hi ? 1 : p.x > lo ? 0 : 2);
@@ -149,7 +149,7 @@ act('limits', {
 });
 
 act('ruleormodel', {
-  t: 'Can you write it down?', dots: 1, book: 'Puzzle 1: rule or model?', p: 'If you can write the rule down, write it. If you can only show examples, train a model.',
+  t: 'Can you write it down?', dots: 1, ab: '“Write it, or show it?”', book: 'Puzzle 1: rule or model?', p: 'If you can write the rule down, write it. If you can only show examples, train a model.',
   build(work, api) {
     sorter(work, api, { bins: ['A rule is enough', 'A trained model'], n: 6, items: [
       ['Give a warning when a parcel is heavier than 20 kg.', 0, 'One number and one question.'], ['Tell from a photo if a mango is ripe.', 1, 'Colour, spots, light and kind of mango: nobody can write all of this down.'], ['Sort names from A to Z.', 0, 'The order of the letters is known exactly.'], ['Tell from a sound if a baby is crying or a cat.', 1, 'You can hear it, but can you say how?'], ['Lock the screen after five minutes.', 0, 'A clock is enough.'], ['Find people in a photo of the beach.', 1, 'People stand, swim, sit and hide behind each other.'], ['Send a reminder three days before a book is due.', 0, 'Take 3 away from the date.'], ['Turn a spoken sentence into text.', 1, 'Every voice is different, so it needs very many examples.'], ['Check if a password has at least 12 characters.', 0, 'Count, and compare.'], ['Guess which word comes next in a message.', 1, 'It depends on what people often write.'],
@@ -159,7 +159,7 @@ act('ruleormodel', {
 
 // ------------------------------------------------ 6 The hearing
 act('alone', {
-  t: 'How far may it go?', dots: 2, book: '“If it goes wrong, you can ...”', p: 'A youth club tries an AI agent. For each job, ask first: if this goes wrong, how can we undo it?',
+  t: 'How far may it go?', dots: 2, ab: '“From easy to hard”', book: '“If it goes wrong, you can ...”', p: 'A youth club tries an AI agent. For each job, ask first: if this goes wrong, how can we undo it?',
   build(work, api) {
     sorter(work, api, { bins: ['Do it alone', 'Do it, and a person checks every day', 'Only prepare it, and a person says yes'], n: 6, items: [
       ['Suggest three titles for the next newsletter.', 0, 'A bad idea costs nothing. You choose, or you do not.'], ['Order 200 T-shirts with the name of the club.', 2, 'Printed shirts cannot go back.'], ['Put a new booking for the table tennis room into the calendar.', 1, 'Easy to change, if somebody notices in time.'], ['Sort the photos of the trip by date.', 0, 'You can sort them again at any time.'], ['Tell all the parents that the camp is cancelled.', 2, 'You cannot call 80 messages back.'], ['Remove a member from the club after a complaint.', 2, 'This is about a person. Somebody has to listen first, and answer for it.'], ['Mark a borrowed ball as returned.', 1, 'A mistake is annoying, and a look at the shelf puts it right.'], ['Write a first draft of the shopping list.', 0, 'You read it before you go.'], ['Delete all the messages that are older than a year.', 2, 'What is deleted may be gone for good.'], ['Move a training session by half an hour because of rain.', 1, 'You can move it back, but only if somebody looks.'],
@@ -168,7 +168,7 @@ act('alone', {
 });
 
 act('attention', {
-  t: 'The danger of a good week', dots: 2, book: '“The danger of a good week”, and puzzle 9',
+  t: 'The danger of a good week', dots: 2, ab: '“Too good to check”', book: '“The danger of a good week”, and puzzle 9',
   p: 'The agent books rooms by telephone. You check 30 bookings, one after another. Almost all of them are right. Press “Stop” if something is wrong. Can you stay awake?',
   build(work, api) {
     const area = h('div'); work.append(area); const R = ['Hall', 'Room 2', 'Room 5', 'Music room', 'Kitchen'], T = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -182,11 +182,88 @@ act('attention', {
   },
 });
 
+// ------------------------------------------------ partners of the Activities Book
+act('scale', {
+  t: 'One number shouts louder', dots: 3, ab: '“One number shouts louder”',
+  p: ['A machine tells two birds apart by their call. It measures the length in milliseconds, from 0 to 900, and the pitch, from 0 to 10. For the distance, it adds both differences. Five neighbours vote.', 'You may divide every length by a number first. Test all four ways. Which one should the machine use?'],
+  build(work, api) {
+    const make = (n) => range(n).map((i) => { const c = i % 2; return { c, l: (c ? 520 : 320) + bell() * 125, p: (c ? 6.2 : 3.4) + bell() * 1.2 }; }), D = [1, 10, 100, 10000], far = (a, b, d) => Math.abs(a.l - b.l) / d + Math.abs(a.p - b.p), test = (T, N, d) => N.filter((q) => { const v = T.map((t) => [far(t, q, d), t.c]).sort((a, b) => a[0] - b[0]).slice(0, 5); return (sum(v.map((x) => x[1])) > 2 ? 1 : 0) === q.c; }).length;
+    const x = until(() => { const T = make(60), N = make(500), r = D.map((d) => Math.round(test(T, N, d) / 5)); return { r }; }, ({ r }) => r[2] >= r[3] + 2 && r[2] >= r[1] + 5 && r[2] >= r[0] + 5, 60), seen = new Set(), out = h('div'), ask = h('div'); let d = 1; const eg = h('div');
+    const A = ['Mei’s bird', 340, 3], B = ['Omar’s bird', 361, 8], Q = [355, 3.5], dist = (y) => Math.abs(y[1] - Q[0]) / d + Math.abs(y[2] - Q[1]), say = (v) => (v < 0.1 ? 'almost 0' : round(v, 2));
+    const draw = () => { const a = dist(A), b = dist(B); eg.replaceChildren(h('p', {}, `For example, a new call: ${Q[0]} milliseconds, pitch ${Q[1]}.`), table(['Known call', 'Length', 'Pitch', 'Distance'], [A, B].map((y) => [y[0], y[1], y[2], `${say(Math.abs(y[1] - Q[0]) / d)} + ${Math.abs(y[2] - Q[1])} = ${round(dist(y), 1)}`]), '.tight'), h('p', {}, 'The nearer one is ', h('b', {}, a < b ? A[0] : B[0]), '.')); };
+    work.append(choose('Divide the length by', D.map((v) => [v, v.toLocaleString('en-SG')]), 1, (v) => { d = v; draw(); }), eg, row(btn('Test it with 500 new calls', () => { seen.add(d); out.replaceChildren(table(['Length divided by', 'Right, of 100'], D.map((v, i) => [v.toLocaleString('en-SG'), seen.has(v) ? x.r[i] : '']), '.tight')); if (seen.size === 4 && !ask.firstChild) ask.append(h('p', {}, h('b', {}, 'Why is 100 the best one here?')), h('div.cards', {}, shuffle([['Both numbers now have a similar size, so both have a say', 1], ['Small numbers are easier for a computer', 0], ['The length is not important for this bird', 0]]).map(([t, ok]) => btn(t, () => (ok ? api.win('Yes. Divided by 1, the length decides nearly alone, because its differences are in the tens and hundreds. Divided by 10,000, only the pitch counts. Nobody had measured anything wrong. One number was only louder.') : api.no('Look at the example. Which part of the sum is large, and which one is small?')))))); }, '.main')), out, ask); draw();
+  },
+});
+
+act('board', {
+  t: 'Three neighbours, the game', dots: 2, ab: 'The game “Three neighbours” and “Look at the votes”',
+  p: ['You have dots, and the machine has squares. Put four dots on the board. Then two dice choose a new point, and its three nearest signs vote. Count the steps along the lines. If several signs are equally far away for the last place, all of them vote.', 'You say who wins each vote. The winner gets a sign there, and a point. Read at least 10 of 12 votes correctly.'],
+  build(work, api) {
+    const area = h('div'); work.append(area);
+    function fresh() {
+      let S = [], at = null, turn = 0, good = 0; const pts = [0, 0], fig = h('div'), text = h('div'), k = (x, y) => S.find((s) => s.x === x && s.y === y), X = (v) => v * 54 - 14, Y = (v) => 336 - v * 50;
+      const voters = () => { const l = S.map((s) => [s, Math.abs(s.x - at[0]) + Math.abs(s.y - at[1])]).sort((a, b) => a[1] - b[1]), m = l[Math.min(2, l.length - 1)][1]; return l.filter((v) => v[1] <= m).map((v) => v[0]); };
+      const draw = (ring = []) => { const dot = (s) => mark(s.c, X(s.x), Y(s.y), 11); fig.replaceChildren(svg(330, 330, { class: 'fig', style: 'max-width:400px', 'aria-label': `A board of 6 by 6. ${S.map((s) => `${s.c ? 'Square' : 'Dot'} at ${s.x}, ${s.y}`).join('. ')}${at ? `. New point at ${at.join(', ')}` : ''}` }, range(6, 1).map((i) => [g('path', { d: `M${X(i)} ${Y(1)}V${Y(6)}M${X(1)} ${Y(i)}H${X(6)}`, stroke: '#B9C4CE', 'stroke-width': 1.5 }), g('text', { x: X(i), y: Y(1) + 30, 'text-anchor': 'middle', 'font-size': 14 }, i), g('text', { x: 14, y: Y(i) + 5, 'text-anchor': 'middle', 'font-size': 14 }, i)]), S.map(dot), ring.map((s) => g('circle', { cx: X(s.x), cy: Y(s.y), r: 18, fill: 'none', stroke: '#1B2A4B', 'stroke-width': 2.5 })), at ? g('text', { x: X(at[0]), y: Y(at[1]) + 11, 'text-anchor': 'middle', 'font-size': 32, fill: '#1B2A4B', stroke: '#fff', 'stroke-width': 1 }, '★') : '')); };
+      const place = () => { const mine = S.filter((s) => !s.c).length; if (mine === 4) return roll(); const sel = [3, 3], put = () => { if (k(...sel)) return api.no('There is a sign already.'); S.push({ x: sel[0], y: sel[1], c: 0 }); const free = range(36).map((i) => [i % 6 + 1, Math.floor(i / 6) + 1]).filter((p) => !k(...p)), best = shuffle(free).sort((a, b) => score(b) - score(a))[0]; S.push({ x: best[0], y: best[1], c: 1 }); api.say(''); draw(); place(); }; const score = ([x, y]) => -Math.abs(x - 3.5) - Math.abs(y - 3.5) + 1.3 * Math.min(4, ...S.filter((s) => s.c).map((s) => Math.abs(s.x - x) + Math.abs(s.y - y))); text.replaceChildren(h('p', {}, h('b', {}, `Dot ${mine + 1} of 4`)), h('div.fields', {}, pickList('Across', range(6, 1), 3, (v) => { sel[0] = +v; }), pickList('Up', range(6, 1), 3, (v) => { sel[1] = +v; })), row(btn('Put a dot here', put, '.main'))); };
+      const bar = () => h('p', {}, `Your points: ${pts[0]}. The machine: ${pts[1]}. Votes read correctly: ${good} of ${turn}.`);
+      const roll = () => { at = null; draw(); if (turn === 12) return end(); text.replaceChildren(bar(), row(btn(`Roll ${turn + 1} of 12`, () => { at = [int(1, 6), int(1, 6)]; draw(); api.say(''); text.replaceChildren(bar(), h('p', {}, h('b', {}, `The dice say ${at[0]} across and ${at[1]} up. Who wins the vote?`)), h('div.seg', {}, ['Dots', 'Squares', 'Nobody, it is equal'].map((t, i) => btn(t, () => answer(i))))); }, '.main'))); };
+      const answer = (i) => { const v = voters(), a = v.filter((s) => !s.c).length, b = v.length - a, w = a > b ? 0 : b > a ? 1 : 2, there = k(...at); turn++; if (i === w) good++; if (w < 2) { if (!there) S.push({ x: at[0], y: at[1], c: w }); pts[there ? there.c : w]++; } draw(v); const t = `${v.length > 3 ? `${v.length} signs vote, because some are equally far away. ` : ''}${some(a, 'dot')} and ${some(b, 'square')}: ${['the dots win', 'the squares win', 'nobody wins'][w]}.${w < 2 && there ? ' There was a sign already, so its owner gets the point.' : ''}`; i === w ? api.say(`Yes. ${t}`, 'good') : api.no(`Not quite. ${t}`); text.replaceChildren(bar(), row(btn(turn === 12 ? 'The end' : 'Go on', roll, '.main'))); };
+      const end = () => { text.replaceChildren(bar(), row(btn('A new game', () => { api.say(''); fresh(); }, '.main'))); const r = pts[0] > pts[1] ? `You win the game with ${pts[0]} to ${pts[1]}.` : pts[0] < pts[1] ? `The machine wins the game with ${pts[1]} to ${pts[0]}.` : `The game ends ${pts[0]} to ${pts[1]}.`; good >= 10 ? api.win(`${r} And you read ${good} of 12 votes correctly. Every winner gets a new voter, so a small lead often grows. A real machine that learns from its own answers has the same problem.`) : api.no(`${r} You read ${good} of 12 votes correctly. Count the steps along the lines, and look out for signs that are equally far away.`); };
+      area.replaceChildren(h('div.two', {}, fig, text)); draw(); place();
+    }
+    fresh();
+  },
+});
+
+act('rounds', {
+  t: 'Stop in time', dots: 2, ab: '“When should it stop?” and “The test leaks out”',
+  p: 'A machine sees its 40 training sounds again and again. After each round, it is tested with them, and with 40 new ones. Every version is saved. Train it, and then choose the version for the library.',
+  build(work, api) {
+    const area = h('div'); work.append(area);
+    function fresh() {
+      const top = int(4, 8), D = until(() => range(12, 1).map((r) => [Math.min(40, Math.round(40 - 13 * 0.72 ** (r - 1) + Math.random())), Math.round(34 - Math.abs(r - top) * (r < top ? 3.2 : 1.4) + (Math.random() - 0.5) * 1.6)]), (l) => { const m = Math.max(...l.map((x) => x[1])); return l.filter((x) => x[1] === m).length === 1 && l.every((x, i) => (!i || x[0] >= l[i - 1][0]) && x[0] > x[1]); }), best = D.findIndex((x) => x[1] === Math.max(...D.map((y) => y[1]))) + 1; let n = 1, keep = 1; const fig = h('div'), ask = h('div');
+      const draw = () => { const X = (r) => 40 + r * 40, Y = (v) => 250 - v * 5.6, l = D.slice(0, n), line = (j, c) => [g('polyline', { points: l.map((v, i) => `${X(i + 1)},${Y(v[j])}`).join(' '), fill: 'none', stroke: c, 'stroke-width': 3 }), l.map((v, i) => mark(j, X(i + 1), Y(v[j]), 6))];
+        fig.replaceChildren(svg(545, 290, { class: 'fig', style: 'max-width:620px', 'aria-label': l.map((v, i) => `Round ${i + 1}: training ${v[0]}, new ${v[1]}`).join('. ') }, [0, 10, 20, 30, 40].map((v) => [g('path', { d: `M${X(0.5)} ${Y(v)}H${X(12.4)}`, stroke: '#D5DDE4' }), g('text', { x: 48, y: Y(v) + 5, 'text-anchor': 'end', 'font-size': 13 }, v)]), range(12, 1).map((r) => g('text', { x: X(r), y: 270, 'text-anchor': 'middle', 'font-size': 13 }, r)), g('text', { x: 300, y: 287, 'text-anchor': 'middle', 'font-size': 13 }, 'round'), line(0, INKS[0]), line(1, INKS[1])), h('p', {}, h('span', { style: 'color:#0B7A75' }, '● '), 'right of the 40 training sounds  ', h('span', { style: 'color:#C23F1B' }, '■ '), 'right of 40 new sounds'));
+        ask.replaceChildren(row(btn('Train one more round', () => { n++; api.say(''); draw(); }, '.main')), pickList('Keep the version after round', range(n, 1), Math.min(keep, n), (v) => { keep = +v; }), row(btn('Give this version to the library', check), btn('Another machine', () => { api.say(''); fresh(); }))); ask.querySelector('button').disabled = n === 12; };
+      const check = () => { if (n < best + 2) return api.no('Perhaps this is the best one, and perhaps it still gets better. You cannot know yet. Train a little longer. The old versions are safe.'); if (keep !== best) return api.no(D[keep - 1][0] > D[best - 1][0] ? `After round ${keep}, it knows ${D[keep - 1][0]} of its own sounds, but only ${D[keep - 1][1]} of the new ones. The library brings new ones every day.` : `After round ${keep}, it gets ${D[keep - 1][1]} of the new sounds. Another version gets more.`); api.win(`Round ${best}: ${D[best - 1][1]} of 40 new sounds. After that, it learns its own sounds by heart, and gets worse with all the others. The green line alone would have told you to go on for ever. One thing is still open: you used the new sounds to choose the version. For an honest number on the poster, you need sounds that nobody has used yet.`); };
+      area.replaceChildren(h('div.two', {}, fig, ask)); draw();
+    }
+    fresh();
+  },
+});
+
+act('coins', {
+  t: 'Forty lucky coins', dots: 3, ab: '“Lucky coins”',
+  p: ['Here are 40 “machines” that have learned nothing at all. Each one throws a coin: heads means cat, and tails means dog. How many of them get every photo right?', 'What is the smallest number of photos so that, on average, less than one of the 40 coins passes?'],
+  build(work, api) {
+    let n = 1; const out = h('div'), seen = new Map(), one = () => range(40).map(() => range(n).filter(() => Math.random() < 0.5).length), log = h('div');
+    const draw = (l) => out.replaceChildren(h('div', { role: 'img', 'aria-label': `${l.filter((x) => x === n).length} of 40 coins got everything right`, style: 'display:grid;grid-template-columns:repeat(10,minmax(0,46px));gap:5px' }, l.map((x) => h('span', { style: `text-align:center;border-radius:8px;padding:6px 0;font-size:15px;${x === n ? 'background:#0B7A75;color:#fff;font-weight:700' : 'background:#EEF1F5'}` }, x))), h('p', {}, h('b', {}, `${l.filter((x) => x === n).length} of 40`), ` coins got ${n === 1 ? 'the photo' : `all ${n} photos`} right.`));
+    work.append(slider('Photos in the test', 1, 12, 1, (v) => { n = v; out.replaceChildren(); }), row(btn('Test 40 coins', () => { api.say(''); draw(one()); }, '.main'), btn('Do it 2,000 times', () => { let c = 0; for (let i = 0; i < 80000; i++) { let ok = 1; for (let j = 0; j < n && ok; j++) ok = Math.random() < 0.5; c += ok; } seen.set(n, c / 2000); log.replaceChildren(table(['Photos', 'Coins with everything right, on average'], [...seen].sort((a, b) => a[0] - b[0]).map(([k, v]) => [k, v < 0.05 ? 'almost 0' : round(v, 1)]), '.tight')); }), btn('This is the number', () => { if (!seen.has(n)) return api.no('Do it 2,000 times with this number first.'); if (seen.get(n) >= 1) return api.no('With so few photos, there is nearly always a coin that looks like a genius.'); if (!seen.has(n - 1)) return api.no('This is enough. But is it the smallest number? Test one photo fewer.'); if (seen.get(n - 1) < 1) return api.no('One photo fewer is still enough.'); api.win(`${n} photos. Each photo halves the number of lucky coins: 40, 20, 10, 5 and so on. So if somebody shows you a perfect result, ask two things: how many photos were in the test, and how many machines were tried?`); })), out, log);
+  },
+});
+
+act('orders', {
+  t: 'It did what you said', dots: 2, ab: '“It did what you said”',
+  p: 'An agent follows each order exactly, and looks for the shortest way. Read what it did. Then choose the better order. The other ones still have a hole.',
+  build(work, api) {
+    const L = [
+      ['“Make sure that nobody waits at the help desk.”', 'It closed the help desk.', [['“Tell me when more than 5 people wait at the open help desk.”', 1, 'It says what to do and from which number, and a person decides.'], ['“Nobody may ever wait. This is very important!”', 0, 'It closes the desk again, and it is very sure about it.'], ['“Keep the desk open, and make the line short.”', 0, 'It sends everybody home except one person.']]],
+      ['“Empty my inbox.”', 'It deleted 312 emails. Nobody had read 40 of them.', [['“Move emails that I have read, and that are older than a month, to the archive. Delete nothing.”', 1, 'You can find everything again.'], ['“Empty my inbox, but carefully.”', 0, 'It deletes the emails one after another.'], ['“Delete only emails that are not important.”', 0, 'It decides by itself what is important to you.']]],
+      ['“Buy the cheapest tickets for the zoo.”', 'It bought tickets for a Tuesday morning, when you have school.', [['“Show me the three cheapest tickets for this Saturday. Buy nothing yet.”', 1, 'You see them first, and only then the money goes.'], ['“Buy cheap tickets for a day without school.”', 0, 'It buys them for a public holiday next year.'], ['“Buy the cheapest tickets, and hurry up!”', 0, 'It is Tuesday again, only faster.']]],
+      ['“Make all the photos of the trip smaller.”', 'It cut off the edges, and half of the class is gone.', [['“Make copies with half the width and half the height. Keep the old photos.”', 1, 'It says how, and the old ones are safe.'], ['“Make them smaller, but keep all the people.”', 0, 'The people are there, as tall as an ant. The old photos are gone.'], ['“Do not cut anything off.”', 0, 'It does nothing at all. That follows the order, too.']]],
+      ['“Find a time when everybody in the band can practise.”', 'It booked 5 am on Sunday, because all calendars were empty.', [['“Suggest three times from 3 pm to 6 pm on school days when nobody has an entry. We choose.”', 1, 'It has limits, and people have the last word.'], ['“Find a time that everybody likes.”', 0, 'It cannot know that. So it writes that everybody likes 5 am.'], ['“Find a time, but not on Sunday.”', 0, 'It books 5 am on Monday.']]],
+      ['“Stop the noise in the library.”', 'It switched off the fire alarm.', [['“If it is loud for a minute, show the sign ‘Quiet, please’. Change nothing else.”', 1, 'One small act, and everything else is forbidden.'], ['“Stop every noise, except the alarm.”', 0, 'It locks the door, so that nobody comes in.'], ['“Make the library quiet by yourself.”', 0, 'It switches off the fire alarm again.']]],
+    ]; let todo = shuffle(L), n = 0; const area = h('div'); work.append(area);
+    function fresh() { if (!todo.length) todo = shuffle(L); const [o, did, opts] = todo.pop(); let first = true; area.replaceChildren(h('p', {}, h('b', {}, 'The order: '), o), h('div.msg', {}, h('b', {}, 'What the agent did'), did), h('p', {}, 'Which order is better?'), h('div.cards', {}, shuffle(opts).map(([t, ok, why]) => btn(t, () => { if (!ok) { first = false; return api.no(`With this order, it finds another hole: ${why}`); } n = first ? n + 1 : 0; const s = `Yes. ${why}`; n >= 3 ? api.win(`${s} Three in a row. A good order says what, when and how much, and what the agent may not do. The last step stays with a person.`) : api.say(s, 'good'); area.querySelectorAll('.cards button').forEach((b) => { b.disabled = true; }); area.append(row(btn('Next order', () => { api.say(''); fresh(); }, '.main'))); })))); }
+    fresh();
+  },
+});
+
 unit({ id: 'unit7', lessons: [
   { t: 'Fourteen names', course: 'name-1', acts: ['refute', 'hide'] },
-  { t: 'A sound is two numbers', course: 'name-2', acts: ['votes', 'neighbours', 'features'] },
-  { t: 'Keep some back', course: 'name-3', acts: ['keep', 'byheart'] },
+  { t: 'A sound is two numbers', course: 'name-2', acts: ['votes', 'neighbours', 'board', 'features', 'scale'] },
+  { t: 'Keep some back', course: 'name-3', acts: ['keep', 'rounds', 'byheart', 'coins'] },
   { t: 'People it never met', course: 'name-4', acts: ['tally', 'invite'] },
   { t: 'A rule or a model?', course: 'name-5', acts: ['ruleormodel', 'limits'] },
-  { t: 'The hearing', course: 'name-6', acts: ['alone', 'attention'] },
+  { t: 'The hearing', course: 'name-6', acts: ['alone', 'orders', 'attention'] },
 ] });

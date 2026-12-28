@@ -1,4 +1,4 @@
-// Look back: partners of the four trails in the textbook, and of the two reviews in the Activities Book. Every lock is new each time.
+// Look back: partners of the four trails in the textbook, and of the four reviews in the Activities Book. Every lock is new each time.
 'use strict';
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', moved = (t, k) => [...t].map((c) => (ABC.includes(c) ? ABC[(ABC.indexOf(c) + k + 26) % 26] : c)).join('');
 const stop = (n, title, link, ...kids) => h('div.tile', { style: 'margin:12px 0' }, h('h4', {}, `Stop ${n}: ${title}`), ...kids, link ? h('p', {}, h('small', {}, 'Stuck? Play ', h('a', { href: `../${link[0]}` }, link[1]), ', and come back.')) : null);
@@ -23,18 +23,23 @@ act('digits', {
   },
 });
 
+// Statements: is it true, and are you sure? items: [text, true?, why, where to practise]
+function sureBox(work, api, L) {
+  const area = h('div'); work.append(area);
+  function fresh() {
+    const l = shuffle(L).slice(0, 10), a = l.map(() => ({ t: null, s: null })), items = l.map(([t], i) => h('li', {}, h('p', {}, t), h('div', { style: 'display:flex;flex-wrap:wrap;gap:4px 26px' }, choose('It is', [[1, 'true'], [0, 'not true']], null, (v) => { a[i].t = v; }), choose('I am', [[1, 'sure'], [0, 'not sure']], null, (v) => { a[i].s = v; })))), list = h('ul.sort', {}, items), out = h('div');
+    area.replaceChildren(list, row(btn('Show me', () => { const open = a.filter((x) => x.t === null || x.s === null).length; if (open) return api.no(`${some(open, 'sentence')} without both answers.`); const n = (ok, s) => l.filter((x, i) => (x[1] === a[i].t) === ok && !!a[i].s === s).length; items.forEach((li, i) => { const ok = l[i][1] === a[i].t; li.append(h('p.note', {}, ok ? '✓ ' : '✗ ', `${l[i][1] ? 'True' : 'Not true'}. ${l[i][2]} `, ok ? '' : h('a', { href: `../${l[i][3]}` }, 'Try it again here'))); li.querySelectorAll('button').forEach((b) => { b.disabled = true; }); }); const r = n(false, true); out.replaceChildren(table(['', 'I was sure', 'I was not sure'], [['Right', n(true, true), n(true, false)], ['Wrong', h('b', {}, r), n(false, false)]], '.tight')); api.win(r ? `The most useful number is ${r}: you were sure, and it was wrong. If you are not sure, you look it up. If you are sure, you do not. So begin with ${r === 1 ? 'this sentence' : 'these sentences'}.` : n(true, false) > 2 ? 'You were never sure and wrong. You know more than you think: some answers were right although you were not sure.' : 'You were never sure and wrong. You know what you know, and that is a skill of its own.'); }, '.main'), btn('Ten other sentences', () => { api.say(''); fresh(); })), out);
+  }
+  fresh();
+}
+
 act('sure', {
   t: 'How sure are you?', dots: 1, ab: 'Review 1: “How sure are you?” and Review 2', p: 'Is the sentence true? And are you sure, or are you guessing? Answer all ten. The table at the end tells you what to learn next.',
   build(work, api) {
-    const L = [
+    sureBox(work, api, [
       ['Four bits can make 16 different patterns.', 1, '2 × 2 × 2 × 2 = 16.', 'unit1/#2'], ['“Repeat 3: drum, drum, rest” has six strikes.', 1, 'Two strikes, three times.', 'unit1/#4'], ['A program with more blocks always does more.', 0, 'A loop can do a lot with a few blocks.', 'unit1/#4'], ['One lamp blinks every 4 seconds, and one every 6. After blinking together, they meet again after 24 seconds for the first time.', 0, 'They meet after 12 seconds already.', 'unit1/#5'], ['The beep of a machine is an input.', 0, 'The machine gives it to you, so it is an output.', 'unit2/#1'], ['If two rooms on the same line lose the network and all the others work, look at the line first.', 1, 'It is the part that only these rooms share.', 'unit2/#3'], ['A long password of simple words can be stronger than a short one with strange signs.', 1, 'Length gives a thief more to try.', 'unit2/#6'], ['A machine that learns the average of many mornings knows that today is a holiday.', 0, 'It knows only what is in its data.', 'unit2/#5'], ['A code sent to your phone may be told to the bank if it calls.', 0, 'Never. A real bank does not ask for it.', 'unit2/#6'], ['An empty screen means that the value is low.', 0, 'It means that nobody knows the value.', 'heat1/#2'],
       ['Two bits for each pixel are enough for four colours.', 1, 'Two bits have four patterns.', 'unit3/#2'], ['Red light and green light together look yellow.', 1, 'For light, yes. For paint, it is different.', 'unit3/#2'], ['A picture with twice the width and twice the height needs twice as many bytes.', 0, 'It needs four times as many.', 'unit3/#3'], ['After “set x to 3” and “set x to 8”, x is 11.', 0, 'Set puts in a new value. x is 8.', 'unit3/#4'], ['The average of 2, 2, 2 and 14 is 5, although nobody has 5.', 1, '20 ÷ 4 = 5. One large value has pulled it up.', 'unit4/#5'], ['If the axis of a chart begins at 90, small differences look large.', 1, 'You see only the tops of the bars.', 'unit4/#6'], ['An empty answer in a survey counts as 0.', 0, 'You do not know the answer, so leave it out, and say so.', 'unit4/#3'], ['Ten heads in a row prove that a coin is not fair.', 0, 'It is rare, but it can happen by luck.', 'unit4/#6'], ['A sensor that is always 3 too low can be corrected.', 1, 'Add 3 each time.', 'heat2/#1'], ['Measuring more often always finds more.', 0, 'If the value changes slowly, you only get more of the same, and the battery gets empty.', 'heat2/#2'],
-    ]; const area = h('div'); work.append(area);
-    function fresh() {
-      const l = shuffle(L).slice(0, 10), a = l.map(() => ({ t: null, s: null })), items = l.map(([t], i) => h('li', {}, h('p', {}, t), h('div', { style: 'display:flex;flex-wrap:wrap;gap:4px 26px' }, choose('It is', [[1, 'true'], [0, 'not true']], null, (v) => { a[i].t = v; }), choose('I am', [[1, 'sure'], [0, 'not sure']], null, (v) => { a[i].s = v; })))), list = h('ul.sort', {}, items), out = h('div');
-      area.replaceChildren(list, row(btn('Show me', () => { const open = a.filter((x) => x.t === null || x.s === null).length; if (open) return api.no(`${some(open, 'sentence')} without both answers.`); const n = (ok, s) => l.filter((x, i) => (x[1] === a[i].t) === ok && !!a[i].s === s).length; items.forEach((li, i) => { const ok = l[i][1] === a[i].t; li.append(h('p.note', {}, ok ? '✓ ' : '✗ ', `${l[i][1] ? 'True' : 'Not true'}. ${l[i][2]} `, ok ? '' : h('a', { href: `../${l[i][3]}` }, 'Try it again here'))); li.querySelectorAll('button').forEach((b) => { b.disabled = true; }); }); const r = n(false, true); out.replaceChildren(table(['', 'I was sure', 'I was not sure'], [['Right', n(true, true), n(true, false)], ['Wrong', h('b', {}, r), n(false, false)]], '.tight')); api.win(r ? `The most useful number is ${r}: you were sure, and it was wrong. If you are not sure, you look it up. If you are sure, you do not. So begin with ${r === 1 ? 'this sentence' : 'these sentences'}.` : n(true, false) > 2 ? 'You were never sure and wrong. You know more than you think: some answers were right although you were not sure.' : 'You were never sure and wrong. You know what you know, and that is a skill of its own.'); }, '.main'), btn('Ten other sentences', () => { api.say(''); fresh(); })), out);
-    }
-    fresh();
+    ]);
   },
 });
 
@@ -119,6 +124,74 @@ act('judge', {
   },
 });
 
+// ------------------------------------------------ Review 3: the detective
+act('sure3', {
+  t: 'Would you swear to it?', dots: 1, ab: 'Review 3: “Twelve statements from witnesses”', p: 'You are the detective. Is each sentence true? And are you sure? A good detective knows the difference between “I know” and “I think”.',
+  build(work, api) {
+    sureBox(work, api, [
+      ['With three questions in a row that all join again, one player can still see only one path in each game.', 1, 'To see all the paths, you have to play several times.', 'unit5/#paths'], ['After x = 5 and x = x + 2, print(x) shows 7.', 1, 'The new value takes the place of the old one.', 'unit5/#box'], ['print("7 + 2") shows 9.', 0, 'With quote marks, it shows the letters 7 + 2.', 'unit5/#box'], ['If the first question fits, Python still tries the elif lines below it.', 0, 'It takes the first path that fits, and skips the rest.', 'unit5/#ladder'], ['A while loop asks its question before every round.', 1, 'So it can also run zero times.', 'unit5/#turns'], ['After def hello(): the steps run at once.', 0, 'def only teaches. The steps run when you call the name.', 'unit5/#word'], ['A language model looks up every sentence before it writes it.', 0, 'It chooses words that are likely to come next.', 'unit5/#writer'], ['“It should be nice” is a requirement that you can test.', 0, 'Everybody would test something else.', 'unit5/#require'],
+      ['If you delete a photo on your phone, the copies on other phones are gone, too.', 0, 'Every copy is a photo of its own.', 'unit6/#mine'], ['A code that moves the alphabet has only 25 useful keys.', 1, 'You can try them all in a few minutes.', 'unit6/#crack'], ['In "sun", the letter u is in place 1.', 1, 'Python begins to count at 0.', 'unit6/#places'], ['If packet 3 is lost, the whole photo always has to be sent again.', 0, 'The phone can ask for packet 3 only.', 'unit6/#lossy'], ['With end-to-end encryption, nobody can see that you have sent something.', 0, 'The words are hidden. When you write, and about how much, can still be seen.', 'unit6/#sees'], ['If your uncle writes from a new number, call the old number first.', 1, 'You check in a way that you already know.', 'unit6/#call'],
+      ['age > 12 and age >= 13 are the same rule for whole numbers.', 1, 'No whole number lies between 12 and 13.', 'heat3/#signs'], ['Three tests with numbers far away from the edge show that the edge is right.', 0, 'A mistake hides at the edge itself.', 'heat3/#hunt'], ['Fail-safe means that a machine never breaks.', 0, 'It means that the result is still safe when it breaks.', 'heat3/#failsafe'], ['If the coach looks only every 20 minutes, a faster sensor does not help much.', 1, 'The slowest link decides.', 'heat3/#chain'],
+    ]);
+  },
+});
+
+act('case', {
+  t: 'Who changed the results?', dots: 3, ab: 'Review 3: “Look at the clues”', p: 'On Thursday morning, the website of the sports day shows a new winner. The paper list in the office says something else. You get five clues, one after another. What does each clue really show?',
+  build(work, api) {
+    const C = [
+      [() => h('p', {}, 'The computer keeps a list: “Results changed on Wednesday at 17.40, with Priya’s account.”'), [['Somebody used Priya’s account at 17.40', 1], ['Priya changed the results', 0], ['The clock of the computer is wrong', 0]], 'The list knows the account. It does not see who sits at the keyboard.', 'Does a computer see the person, or only the account?'],
+      [() => h('p', {}, 'On Wednesday from 17.00 to 18.30, Priya stood on the stage in the school play. Sixty people watched her.'), [['Priya did not type it herself', 1], ['Priya knows who it was', 0], ['The computer has made the list up', 0]], 'Two clues that seem to fight can both be true: her account was there, and she was not.', 'Sixty people saw her. What follows from that, and nothing more?'],
+      [() => h('p', {}, 'Last week, Priya posted a photo of her desk in the class chat. A yellow note lies beside the keyboard. If you make the photo larger, you can read her password.'), [['Everybody who has seen the photo could sign in', 1], ['Somebody has broken a secret code', 0], ['Only her best friend could sign in', 0]], 'Nobody had to break anything. The strongest password does not help when it is in a photo.', 'Who can see a photo in a class chat? And who can get a copy of it?'],
+      [() => h('div', {}, h('p', {}, 'The school has an alarm for strange visitors. It said nothing. This is its program. Priya’s user name is priya.'), pyCode('user = "priya"\nif user == "priya" or user == "mr_tan":\n    print("Known user. All is well.")\nelse:\n    print("Strange user!")')), [['It checks the name, and not who is behind it', 1], ['It has the wrong sign in line 2', 0], ['It never asks its question', 0]], 'The program works as it was written. The idea behind it is too simple. It could also ask: is this a normal time, and a normal place?', 'Run it in your head. Which line does it show, and is that wrong for this name?'],
+      [() => h('p', {}, 'Ben says, “I asked an AI tool. It says that it was a jealous runner from 2B. It sounds very sure.”'), [['Nothing. It has seen none of the clues', 1], ['It was a runner from 2B', 0], ['It was Ben himself', 0]], 'It writes what often happens in stories. A sentence that sounds sure is not a clue.', 'What could the tool know about this school and this Wednesday?'],
+      [() => h('p', {}, h('b', {}, 'So, who was it?')), [['We know how it was done, and not who did it', 1], ['It was Priya, because it was her account', 0], ['It was somebody who hates the winner', 0]], 'An honest detective can stop here. A wrong name would hurt somebody.', 'Which of the clues names a person? Look at them again.'],
+      [() => h('p', {}, h('b', {}, 'What should happen first?')), [['Change the password, delete the photo, and copy the results from the paper list', 1], ['Ask everybody in the chat to say who it was', 0], ['Write on the website that nobody can trust it', 0]], 'First close the door, and then put the results right. The paper list was the backup.', 'Is the door still open? And where are the right results?'],
+    ]; let k = 0, slips = 0; const list = h('div'), area = h('div'); work.append(list, area);
+    const draw = () => { const [clue, o, why, hint] = C[k]; area.replaceChildren(h('div.tile', {}, h('h4', {}, k < 5 ? `Clue ${k + 1} of 5` : 'Your report'), clue(), k < 5 ? h('p', {}, h('b', {}, 'What does it show?')) : null, h('div.cards', {}, shuffle(o).map(([t, ok]) => btn(t, () => { if (!ok) { slips++; return api.no(hint); } list.append(h('p', {}, '✓ ', h('b', {}, `${t}. `), why)); api.say(''); if (++k < C.length) return draw(); area.replaceChildren(row(btn('Read the case again', () => { k = slips = 0; list.replaceChildren(); api.say(''); draw(); }))); api.win(`The case is as clear as it can be${slips ? `, with ${some(slips, 'wrong turn')}` : ', without one wrong turn'}. You asked of every clue: what does it show, and what does it not show?`); }))))); };
+    draw();
+  },
+});
+
+act('families', {
+  t: 'The museum of mistakes', dots: 2, ab: 'Review 3: “Five families”', p: 'Most mistakes in programs belong to a few families. To which one does each mistake belong?',
+  build(work, api) {
+    sorter(work, api, { bins: ['A name or quotes', 'A sign', 'The wrong place', 'It never stops', 'A wrong idea'], n: 6, items: [
+      ['lamps = 4, and then print(Lamps)', 0, 'Capital letters count. Python knows lamps, and not Lamps.'], ['print(hello) should show the word hello.', 0, 'Without quote marks, Python looks for a box with this name.'], ['Children under 6 pay nothing. The program asks: if age <= 6', 1, 'A child of exactly 6 gets in for nothing.'], ['if colour = "red": stops with an error.', 1, 'One = stores. Two of them, ==, ask.'], ['print("Done") is pushed in below the loop, and “Done” appears 20 times.', 2, 'Four spaces too many.'], ['total = 0 stands inside the loop, so the sum is always the last number.', 2, 'It begins again in every round. It belongs above the loop.'], ['while water > 0: and inside it, nobody changes water.', 3, 'The answer is yes for ever.'], ['The loop adds 2 to n, begins at 1, and goes on until n == 10.', 3, '1, 3, 5, 7, 9, 11: it jumps over the 10.'], ['The program finds the shortest book. The teacher wanted the easiest one.', 4, 'Every line works. The question was a different one.'], ['It works out the average pocket money. The class wanted to know how many get none.', 4, 'An average cannot answer this.'],
+    ], end: 'The first families often make Python stop, and tell you the line. A wrong idea stays silent, and only a person can notice it.' });
+  },
+});
+
+// ------------------------------------------------ Review 4: the inventor
+act('sure4', {
+  t: 'How sure is the inventor?', dots: 1, ab: 'Review 4: “Twelve sentences about machines and people”', p: 'You are the inventor. Is each sentence true? And are you sure? Compare the table at the end with the one of the detective.',
+  build(work, api) {
+    sureBox(work, api, [
+      ['A machine can be unfair, although nobody wanted it to be.', 1, 'It is enough that some people are missing in its examples.', 'unit7/#refute'], ['If a machine is right for 95 of 100 people, it is good for every group.', 0, 'The 5 mistakes can all be in one small group.', 'unit7/#hide'], ['With k = 5, the machine sometimes gives another answer than with k = 1.', 1, 'Other neighbours may vote.', 'unit7/#neighbours'], ['If a sound is far away from all examples, the machine says nothing.', 0, 'The nearest ones vote, even if they are far away.', 'unit7/#neighbours'], ['You may test a machine with the sounds that it has learned from.', 0, 'Then you only find out how well it remembers.', 'unit7/#keep'], ['More training always makes a machine better with new sounds.', 0, 'After some time, it learns its own sounds by heart.', 'unit7/#rounds'], ['If a rule can be written down, you do not need a trained model.', 1, 'The rule is shorter, and everybody can check it.', 'unit7/#ruleormodel'], ['An agent that was right 50 times still needs somebody who looks.', 1, 'After a good week, people stop looking. That is the danger.', 'unit7/#attention'],
+      ['“What happened last time?” is a better first question than “Do you like my idea?”', 1, 'It brings a story, and not only politeness.', 'unit8/#open'], ['An idea that fails one requirement can win with enough other points.', 0, 'If it fails a requirement, it is out.', 'unit8/#mustwish'], ['A first version should have all the parts of the last one.', 0, 'It should be small enough to try out tomorrow.', 'unit8/#tour'], ['If code from an AI tool runs without an error, it is right.', 0, 'It can run, and do the wrong thing.', 'unit8/#differ'], ['"12".isdigit() is true.', 1, 'Two signs, and both are digits.', 'unit8/#guard'], ['A project is finished when somebody else can use it without you.', 1, 'Before that, you are a part of the machine.', 'unit8/#nextyear'],
+      ['A false alarm and a missed warning are always equally bad.', 0, 'It depends on who pays for each of them.', 'heat4/#limit'], ['If you raise the limit, the bell rings less often.', 1, 'Fewer false alarms, and more missed days.', 'heat4/#limit'], ['A page of advice should say what you do not know.', 1, 'It helps the person who decides.', 'heat4/#page'],
+    ]);
+  },
+});
+
+act('poster', {
+  t: 'Ask the inventor of LunchEye', dots: 2, ab: 'Review 4: “Ask the inventor”', p: 'LunchEye is a camera above the canteen tables. It looks at the plates, and tells students if they eat well. Every line of its poster needs a question. Which one?',
+  build(work, api) {
+    sorter(work, api, { bins: ['For whom does it work?', 'Was it a real test?', 'What do you keep, and who sees it?', 'What if it is wrong?', 'Nothing is wrong here'], n: 6, items: [
+      ['“LunchEye is right for 96 of 100 plates!”', 0, 'Perhaps the 4 plates are all of the same kind, such as food from one stall.'], ['“It learned from 9,000 photos of burgers, salad and pasta.”', 0, 'And nasi lemak? And thosai?'], ['“We tested it with 50 plates that it had learned from.”', 1, 'That shows only that it remembers.'], ['“Our three friends tried it for a day, and liked it.”', 1, 'Three friends, one day, and nobody counted the mistakes.'], ['“It saves every plate together with the face, for later.”', 2, 'For how long? And did anybody ask the students?'], ['“Parents, teachers and the company can look at your week.”', 2, 'What you eat is your own business. Who really needs to know?'], ['“It cannot be switched off, so that nobody can cheat.”', 3, 'Then nobody can stop a mistake, either.'], ['“Who eats badly gets no dessert. The camera decides this alone.”', 3, 'A person has to be able to say: this was wrong.'], ['“If the camera fails, a paper poster with five tips still hangs beside the door.”', 4, 'The most important part still works.'], ['“We counted: 7 of 20 students ate more fruit in the second week, and 6 ate less.”', 4, 'An honest number, although it does not make them look good.'],
+    ], end: 'And one question comes before all of these: does the canteen need a camera at all?' });
+  },
+});
+
+act('simplest', {
+  t: 'The simplest thing that works', dots: 2, ab: 'Review 4: “Paper, rule, model or person?”', p: 'Good inventors are happy when they need no machine. Choose the simplest one that does the job.',
+  build(work, api) {
+    sorter(work, api, { bins: ['Paper: a sign or a card', 'A rule: a sensor and an if', 'A trained model', 'A person'], n: 6, items: [
+      ['Tell visitors that the lift is behind the stairs.', 0, 'An arrow needs no electricity, and it never crashes.'], ['Show how to put on the first-aid bandage.', 0, 'Three drawings on the box, and they are there when you need them.'], ['Switch on the lamp in the store room when somebody comes in.', 1, 'If something moves, then light. Everybody can check it.'], ['Ring if the water in the fish tank is colder than 22 °C.', 1, 'One number and one limit.'], ['Tell from a recording which frog is calling.', 2, 'Nobody can write this rule down. But you can collect examples.'], ['Read the handwriting on 5,000 old postcards.', 2, 'Everybody writes differently. It needs examples, and somebody who checks a part of them.'], ['Comfort a child who has lost the race.', 3, 'This needs somebody who really cares.'], ['Decide if a student may take the test again after a sad week.', 3, 'Somebody has to listen, decide, and answer for it.'], ['Warn when more than 25 people are on the small bridge.', 1, 'Count, and compare with 25.'], ['Say who takes the plants home in the holidays.', 0, 'A list on the door, and everybody writes a name.'],
+    ], end: 'Did you choose something else, and have a good reason? Then you think like an inventor.' });
+  },
+});
+
 unit({ id: 'review', lessons: [
   { t: 'Trail 1, after Heat Watch 1', acts: ['digits'] },
   { t: 'You are the teacher', acts: ['sure', 'thinking'] },
@@ -126,4 +199,6 @@ unit({ id: 'review', lessons: [
   { t: 'You are the editor', acts: ['journey'] },
   { t: 'Trail 3, after Heat Watch 3', acts: ['note'] },
   { t: 'Trail 4, after Heat Watch 4', acts: ['judge'] },
+  { t: 'You are the detective', acts: ['sure3', 'case', 'families'] },
+  { t: 'You are the inventor', acts: ['sure4', 'poster', 'simplest'] },
 ] });

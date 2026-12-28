@@ -2,7 +2,7 @@
 'use strict';
 
 act('judges', {
-  t: 'Be the judge of the judges', dots: 1, book: 'The table “Count both kinds of mistakes”', p: 'Two machines watch a beach, and ring when the waves are too high. A bell means that the machine rang. Count the mistakes.',
+  t: 'Be the judge of the judges', dots: 1, ab: '“Four boxes”', book: 'The table “Count both kinds of mistakes”', p: 'Two machines watch a beach, and ring when the waves are too high. A bell means that the machine rang. Count the mistakes.',
   build(work, api) {
     numbers(work, api, () => {
       const n = 14, x = until(() => { const t = range(n).map(() => Math.random() < 0.35), m = (a, b) => t.map((v) => (v ? Math.random() > a : Math.random() < b)); return { t, r: [m(0.35, 0.12), m(0.08, 0.4)] }; }, ({ t, r }) => sum(t.map(Number)) >= 4 && r[0].filter((v, i) => t[i] && !v).length >= 1 && r[1].filter((v, i) => !t[i] && v).length >= 2), miss = (r) => r.filter((v, i) => x.t[i] && !v).length, fals = (r) => r.filter((v, i) => !x.t[i] && v).length, c = x.r.map((r) => [miss(r), fals(r)]);
@@ -13,7 +13,7 @@ act('judges', {
 });
 
 act('limit', {
-  t: 'Move the limit', dots: 2, book: '“Turn the knob”, “Try it” a, and puzzle 4',
+  t: 'Move the limit', dots: 2, ab: '“Move the limit” and “Who pays?”', book: '“Turn the knob”, “Try it” a, and puzzle 4',
   p: 'A model gives each case a chance from 0 to 100. From the limit on, it says yes. You choose the limit, and each kind of mistake has its price. Find the cheapest limit for all three machines.',
   build(work, api) {
     const S = [
@@ -40,7 +40,7 @@ act('voices', {
 });
 
 act('strong', {
-  t: 'Weak or strong?', dots: 1, book: '“Weak or strong?” and the question about the first sentence', p: 'A class advises the town council about a bench. Which sentences help the council to decide?',
+  t: 'Weak or strong?', dots: 1, ab: '“From weak to strong”', book: '“Weak or strong?” and the question about the first sentence', p: 'A class advises the town council about a bench. Which sentences help the council to decide?',
   build(work, api) {
     sorter(work, api, { bins: ['Strong', 'Weak'], n: 6, items: [
       ['Please put one bench beside the bus stop at Block 12 before June.', 0, 'What, where and when: they can say yes or no.'], ['Benches are very important for society.', 1, 'Nobody can do anything with this sentence.'], ['On three mornings, we counted 26 people over 60 who stood for more than ten minutes.', 0, 'A number, and how you found it.'], ['Lots of people are always standing there.', 1, 'How many? When? Who counted?'], ['We did not count in the evening, so we do not know if it is the same then.', 0, 'You say what you do not know. That makes people trust the rest.'], ['Our plan has no disadvantages.', 1, 'Every plan has some. Did you look?'], ['If the bench blocks a wheelchair, it should stand on the grass side instead.', 0, 'You have thought about what can go wrong.'], ['Everybody agrees with us.', 1, 'Whom did you ask?'], ['After three months, we will count again, and tell you the result.', 0, 'They will find out if it was a good idea.'], ['Technology can solve this problem.', 1, 'Which technology, and how?'],
@@ -49,7 +49,7 @@ act('strong', {
 });
 
 act('page', {
-  t: 'Fifteen minutes with the principal', dots: 3, book: '“One page for the principal”, and the project “The page”', p: ['Build the page. Choose one sentence for each part. Then hand it over, and see what she asks.', 'Here, a machine should decide each morning if the pool is safe for the swimming lesson. The class has tested it for 25 days.'],
+  t: 'Fifteen minutes with the principal', dots: 3, ab: '“Put the page in order”', book: '“One page for the principal”, and the project “The page”', p: ['Build the page. Choose one sentence for each part. Then hand it over, and see what she asks.', 'Here, a machine should decide each morning if the pool is safe for the swimming lesson. The class has tested it for 25 days.'],
   build(work, api) {
     const P = [
       ['The advice', ['Swimming is an important part of school life.', 'Keep the teacher’s check, and let the machine run beside it until March.', 'Buy the machine, because it is the future.'], 1, ['“True. But what do you want me to do?”', '', '“The future is not a reason. What happens to the students?”']],
@@ -63,7 +63,36 @@ act('page', {
   },
 });
 
+// ------------------------------------------------ partners of the Activities Book
+act('ring', {
+  t: 'Ring or wait?', dots: 2, ab: 'The game “Ring or wait?” and “Find the best limit”',
+  p: ['Two dice make the weather. You see only the first one. A day is hot if both together make 8 or more. Do you ring the bell, or do you wait?', 'Play ten days. Then find the best limit for two different prices.'],
+  build(work, api) {
+    let price = 0, lim = 6; const P = [[1, 4, 'A false alarm costs 1 point, and a missed hot day costs 4.'], [4, 1, 'A false alarm costs 4 points, and a missed hot day costs only 1.']], game = h('div'), lab = h('div'), done = new Set(), seen = [new Map(), new Map()]; work.append(game, lab);
+    const cost = (hot, rang, k) => (rang && !hot ? P[k][0] : hot && !rang ? P[k][1] : 0), exact = (l, k) => sum(range(36).map((i) => { const a = i % 6 + 1, b = Math.floor(i / 6) + 1; return cost(a + b >= 8, a >= l, k); }));
+    function start() {
+      const log = []; let a = int(1, 6);
+      const draw = () => { const p = sum(log.map((l) => l[4])), end = log.length === 10; game.replaceChildren(h('p', {}, P[0][2]), log.length ? table(['Day', 'First dice', 'You', 'Second dice', 'Points'], log.map((l, i) => [i + 1, l[0], l[1], `${l[2]}: ${l[3]}`, l[4]]), '.tight.low') : '', end ? h('p', {}, h('b', {}, `Ten days, ${p} bad points. `), 'With luck, any plan can look good for ten days. So test your plan below.') : h('p', {}, `Day ${log.length + 1}. The first dice shows `, h('b.big', {}, a)), row(end ? btn('Ten new days', start) : ['Ring', 'Wait'].map((t, i) => btn(t, () => { const b = int(1, 6), hot = a + b >= 8; log.push([a, t, b, hot ? 'hot' : 'not hot', cost(hot, !i, 0)]); a = int(1, 6); draw(); })))); }; draw();
+    }
+    const words = (l) => (l === 7 ? 'never' : l === 1 ? 'always' : l === 6 ? 'only with a 6' : `from ${l}`);
+    const show = () => { const out = seen[price]; lab.replaceChildren(h('h4', {}, 'Your plan'), choose('The price', [[0, 'missing it is bad'], [1, 'ringing for nothing is bad']], price, (v) => { price = v; api.say(''); show(); }), h('p', {}, P[price][2]), pickList('When does the bell ring?', range(7, 1).map((l) => [l, words(l)]), lim, (v) => { lim = +v; }), row(btn('Test it on 20,000 days', () => { let s = 0; for (let i = 0; i < 20000; i++) { const a = int(1, 6); s += cost(a + int(1, 6) >= 8, a >= lim, price); } out.set(lim, s / 2000); api.say(''); show(); }, '.main'), btn('This is the best limit', () => { if (out.size < 3) return api.no('Test at least three limits for this price.'); const best = Math.min(...range(7, 1).map((l) => exact(l, price))); if (exact(lim, price) > best) return api.no('There is a better limit. Test the ones beside it, too.'); done.add(price); done.size === 2 ? api.win('The same dice, the same bell, and two quite different limits: from 3, and only with a 6. The price of a mistake moves the limit. Dice do not know this price. People have to agree on it.') : api.say('Yes, this is the best one for this price. Now choose the other price.', 'good'); })), out.size ? table(['The bell rings', 'Bad points in ten days, on average'], [...out].sort((a, b) => a[0] - b[0]).map(([l, v]) => [words(l), round(v, 1)]), '.tight') : ''); };
+    start(); show();
+  },
+});
+
+act('tallies', {
+  t: 'Let Python judge the judges', dots: 3, ab: '“It counts the wrong thing” and “The price of a mistake”',
+  p: 'Each program runs, and each one gives a wrong result. Mend them.',
+  build(work, api) {
+    challenges(work, api, [
+      { t: 'It should count the missed warnings: the river was high, and the bell was quiet. It should show 2.', code: 'missed = 0\nfor day in ["high quiet", "low rang", "high quiet"]:\n    if day == "low rang":\n        missed = missed + 1\nprint(missed)', tests: [{ want: '2' }], need: (c) => (/== *"high quiet"/.test(c) ? null : 'The number is right. But does your line ask for the days that you want?'), hint: 'What does “low rang” mean? This is the other kind of mistake.', why: 'Before, it counted the false alarms. No error, no warning, and still the wrong thing.' },
+      { t: 'The bell should ring from the limit on. For these five chances, it should ring 3 times.', code: 'limit = 40\nrings = 0\nfor chance in [20, 40, 41, 39, 85]:\n    if chance > limit:\n        rings = rings + 1\nprint(rings)', tests: [{ want: '3' }], need: (c) => (/limit = 40/.test(c) && /\[20, 40, 41, 39, 85\]/.test(c) ? null : 'Leave the limit and the chances as they are. Only one sign is wrong.'), hint: '“From 40 on” includes 40.', why: 'One sign, at exactly one number. You know this mistake from Heat Watch 3.' },
+      { t: 'A missed warning costs 6 points, and a false alarm costs 1. With 2 missed warnings and 5 false alarms, it should show 17. With 0 and 9, it should show 9.', code: 'missed = int(input("Missed warnings? "))\nfalse_alarms = int(input("False alarms? "))\nprice = missed + false_alarms\nprint(price)', tests: [{ typed: ['2', '5'], want: '17' }, { typed: ['0', '9'], want: '9' }, { typed: ['1', '0'], want: '6' }], hint: 'The star means “times”. Which of the two numbers has to be multiplied?', why: 'The first one makes 7 mistakes, and the second one makes 9. Still, the second one is better, because it misses nothing. The 6 came from people, and not from Python.' },
+    ]);
+  },
+});
+
 unit({ id: 'heat4', lessons: [
-  { t: 'Twenty days, two judges', course: 'heat4-1', acts: ['judges', 'limit', 'voices'] },
+  { t: 'Twenty days, two judges', course: 'heat4-1', acts: ['judges', 'ring', 'limit', 'voices', 'tallies'] },
   { t: 'One page for the principal', course: 'heat4-2', acts: ['strong', 'page'] },
 ] });

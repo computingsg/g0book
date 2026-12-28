@@ -3,7 +3,7 @@
 
 // ------------------------------------------------ 1 Find the parts of a story
 act('paths', {
-  t: 'Count the paths', dots: 2, book: '“Try it” a and b',
+  t: 'Count the paths', dots: 2, ab: '“Dress the hero” and “When the paths explode”', book: '“Try it” a and b',
   p: 'Each box is a moment in a story. Each arrow is a choice. Sometimes two arrows meet again, and sometimes a story ends early. How many different ways lead from START to an ending?',
   build(work, api) {
     numbers(work, api, () => {
@@ -19,7 +19,7 @@ act('paths', {
 });
 
 act('walk', {
-  t: 'The story with a hole', dots: 1, book: '“Draw the paths before you write the program”',
+  t: 'The story with a hole', dots: 1, ab: '“Night at the museum” and “The book with a trap”', book: '“Draw the paths before you write the program”',
   p: ['A small game about a night at the beach. Every question has two or three answers, and every path should have an ending. But on exactly one path, the writer forgot something.', 'Play until you find it. How will you remember which paths you have tried?'],
   build(work, api) {
     const Q = [['You hear a strange sound at the beach. What do you take with you?', ['a torch', 'a drum', 'a cooking pot']], ['A turtle is caught in an old net. What do you do?', ['cut the net', 'call for help']]], E = { torch: ['By the light of the torch, you see every knot. The turtle is free. THE END', 'People see your light, and come running. THE END'], drum: ['You drum, and the turtle stays calm while you cut. THE END', 'The drum wakes the whole village. THE END'], pot: ['You carry water in the pot, and keep the turtle wet while you cut. THE END', 'You hit the pot like a bell. Two fishermen come. THE END'] }, K = ['torch', 'drum', 'pot'];
@@ -38,7 +38,7 @@ act('walk', {
 // ------------------------------------------------ 2 From blocks to words
 const VAR = [['boats', 'boats'], ['mangoes', 'mangoes'], ['lamps', 'lamps'], ['points', 'points'], ['steps', 'steps'], ['shells', 'shells']].map((x) => x[0]);
 act('box', {
-  t: 'What is in the box?', dots: 2, book: '“Try it”, and puzzles 2 and 4',
+  t: 'What is in the box?', dots: 2, ab: '“What is on the screen?”', book: '“Try it”, and puzzles 2 and 4',
   p: 'You are the computer. Read the lines from top to bottom. Remember: quote marks mean “exactly these letters”.',
   build(work, api) {
     showsWhat(work, api, () => {
@@ -56,7 +56,7 @@ act('box', {
 });
 
 act('note', {
-  t: 'Read the note, mend the line', dots: 1, book: '“When Python stops”, and puzzle 3',
+  t: 'Read the note, mend the line', dots: 1, ab: '“Two notes and a silence” and “Say it in one line”', book: '“When Python stops”, and puzzle 3',
   p: 'Each program has one mistake. Run it, and read the note that Python leaves. The number tells you where to look. Then mend it.',
   build(work, api) {
     challenges(work, api, [
@@ -71,7 +71,7 @@ act('note', {
 
 // ------------------------------------------------ 3 One choice, two paths
 act('spaces', {
-  t: 'Whose line is it?', dots: 2, book: '“Two things to look for”',
+  t: 'Whose line is it?', dots: 2, ab: '“Four spaces”', book: '“Two things to look for”',
   p: 'At the door of the story house, there is a rule. All the words are right, but nothing is pushed in yet. Add four spaces where a line belongs to the line above.',
   build(work, api) {
     const one = 'age = int(input("How old are you? "))\nif age < 7:\nprint("Please bring an adult.")\nprint("Hold hands on the stairs.")\nelse:\nprint("You may go up alone.")\nprint("The story begins at 3.")';
@@ -85,7 +85,7 @@ act('spaces', {
 });
 
 act('doors', {
-  t: 'Open every door', dots: 2, book: '“Test every path once, and both sides of every edge”, and puzzle 7',
+  t: 'Open every door', dots: 2, ab: '“At the ticket window”', book: '“Test every path once, and both sides of every edge”, and puzzle 7',
   p: 'A program has three doors. You may type only four numbers. Open each door at least once, and test both sides of both edges.',
   build(work, api) {
     let hi, lo, tests; const area = h('div'); work.append(area);
@@ -106,7 +106,7 @@ act('doors', {
 });
 
 act('ladder', {
-  t: 'The first path that fits', dots: 2, book: '“Do it”: where must the new path go?',
+  t: 'The first path that fits', dots: 2, ab: '“Nobody ever wins gold” and “Two questions, or one?”', book: '“Do it”: where must the new path go?',
   p: 'A jumping contest in the story gives out names. The four paths are in a bad order. Move them until every jump gets the right name.',
   build(work, api) {
     const N = [[300, 'Legend'], [200, 'Champion'], [100, 'Jumper'], [50, 'Beginner']], right = (v) => N.find(([n]) => v > n)?.[1] || 'Try again'; let l = [N[2], N[0], N[3], N[1]]; const show = h('div'), out = h('div');
@@ -119,7 +119,7 @@ act('ladder', {
 
 // ------------------------------------------------ 4 Again, and again
 act('turns', {
-  t: 'How many turns?', dots: 2, book: 'The bowls of rice, and puzzle 8',
+  t: 'How many turns?', dots: 2, ab: '“How many claps?” and “The savings box”', book: 'The bowls of rice, and puzzle 8',
   p: 'How often does the loop show a line? Be careful: some of these loops never stop.',
   build(work, api) {
     const area = h('div'); let streak = 0; work.append(area);
@@ -135,7 +135,7 @@ act('turns', {
 });
 
 act('muddle', {
-  t: 'Lines in a muddle', dots: 2, book: 'Puzzle 5: in the wrong order',
+  t: 'Lines in a muddle', dots: 2, ab: '“It never stops”', book: 'Puzzle 5: in the wrong order',
   p: 'Press the lines in the right order. Then push in the lines that belong to the loop.',
   build(work, api) {
     const S = [
@@ -158,7 +158,7 @@ act('muddle', {
 });
 
 act('word', {
-  t: 'Teach Python a new word', dots: 3, book: '“Teach Python a new word”, and puzzle 6',
+  t: 'Teach Python a new word', dots: 3, ab: '“Who is at the door?” and “Teach Python a cheer”', book: '“Teach Python a new word”, and puzzle 6',
   p: 'A function is a set of steps with a name. Finish each program.',
   build(work, api) {
     challenges(work, api, [
@@ -172,7 +172,7 @@ act('word', {
 
 // ------------------------------------------------ 5 It sounds right
 act('writer', {
-  t: 'A machine that writes', dots: 2, book: '“Try it”, and puzzle 9',
+  t: 'A machine that writes', dots: 2, ab: '“Eight sentences from four”, “A dice for words” and “A longer memory”', book: '“Try it”, and puzzle 9',
   p: ['This machine has read the sentences below, and nothing else. It has one rule: choose any word that came straight after this word in the examples.', 'Choose the words yourself. Find three sentences that sound good, but that nobody told the machine.'],
   build(work, api) {
     const area = h('div'); work.append(area);
@@ -189,7 +189,7 @@ act('writer', {
 });
 
 act('claims', {
-  t: 'Check it against the page', dots: 2, book: 'Puzzle 10: check the claims',
+  t: 'Check it against the page', dots: 2, ab: '“The library that never closes”', book: 'Puzzle 10: check the claims',
   p: 'An AI tool wrote some sentences about the Singapore Stone. All of them sound sure. Compare each one with this short text, and with nothing else.',
   build(work, api) {
     work.append(h('div.msg', {}, 'In 1819, people found a great slab of sandstone at the mouth of the Singapore River. It was about 3 metres high, with about 50 lines of writing. In 1843, the British blew it up to make room for building. A few pieces were saved, and one is in the National Museum of Singapore. The writing is at least 600 years old. Nobody has been able to read it.'));
@@ -201,7 +201,7 @@ act('claims', {
 
 // ------------------------------------------------ 6 Watch somebody get stuck
 act('polite', {
-  t: 'Yes, in many ways', dots: 3, book: '“For whom does the program still go wrong?”',
+  t: 'Yes, in many ways', dots: 3, ab: '“What is left after lower()?” and “Let more people in”', book: '“For whom does the program still go wrong?”',
   p: 'A guide asks, “Do you want a tour?” Everybody answers in their own way. Mend the program, and not the people.',
   build(work, api) {
     const yes = 'The tour begins.', no = 'Have a nice day.', T = (l) => l.map(([v, y]) => ({ typed: [v], want: y ? yes : no })), base = (mid, c = 'answer == "yes"') => `answer = input("Do you want a tour? ")\n${mid}if ${c}:\n    print("${yes}")\nelse:\n    print("${no}")`;
@@ -214,7 +214,7 @@ act('polite', {
 });
 
 act('require', {
-  t: 'Can you test it?', dots: 1, book: '“From a complaint to a requirement”',
+  t: 'Can you test it?', dots: 1, ab: '“From a complaint to a requirement”', book: '“From a complaint to a requirement”',
   p: 'After the first players, there is a list of wishes. Which ones can two people check, and get the same answer?',
   build(work, api) {
     sorter(work, api, { bins: ['You can test it', 'Too vague'], n: 6, items: [
@@ -224,7 +224,7 @@ act('require', {
 });
 
 act('story', {
-  t: 'Your own story, with testers', dots: 3, book: 'The project “A story with two endings”',
+  t: 'Your own story, with testers', dots: 3, ab: 'The project “The Chooser”, and “Watch, and write it down”', book: 'The project “A story with two endings”',
   p: ['Here is a small game to begin with. Change the words, add a question, or start again with your own idea. Everything stays on this page, so copy your program before you leave.', 'Play it until you have seen three different endings. For a third ending, you need a second question.'],
   build(work, api) {
     const ends = new Map(), log = h('div');
@@ -238,11 +238,64 @@ act('story', {
   },
 });
 
+// ------------------------------------------------ partners of the Activities Book
+act('swap', {
+  t: 'Swap without losing anything', dots: 2, ab: '“Tea in the red cup” and “Which lines can change places?”',
+  p: 'A box holds one value, and a new value pushes the old one out. Mend the three programs.',
+  build(work, api) {
+    challenges(work, api, [
+      { t: 'The shells and the stones should change places. Now the shells are gone. You may use a third box.', code: 'left = "shells"\nright = "stones"\nleft = right\nright = left\nprint(left, right)', tests: [{ want: 'stones shells' }], need: (c) => ((c.match(/"/g) || []).length > 4 ? 'The screen is right, but you typed the words again. Move what is in the boxes.' : /print\(left, right\)/.test(c) ? null : 'Leave the last line as it is.'), hint: 'Put the shells somewhere safe before line 3 pushes them out.', why: 'With real bowls, you would also need a third one. First you save, and then you overwrite.' },
+      { t: 'Three dancers stand in a row. The first one goes to the end, and the other two move up. It should show: Devi Tom Mei', code: 'first = "Mei"\nsecond = "Devi"\nthird = "Tom"\n\nprint(first, second, third)', tests: [{ want: 'Devi Tom Mei' }], need: (c) => ((c.match(/"/g) || []).length > 6 ? 'You typed the names again. Move what is in the boxes.' : /print\(first, second, third\)/.test(c) ? null : 'Leave the last line as it is.'), hint: 'Save the first dancer in a new box. Then move up the second one, then the third one.', why: 'One extra box is enough, even for a row of a hundred dancers.' },
+      { t: 'One ticket costs 3 dollars, and now four friends come along. It should show 12. Move one line.', code: 'price = 3\ncount = 2\ntotal = price * count\ncount = 4\nprint(total)', tests: [{ want: '12' }], need: (c) => (/total = price \* count/.test(c) && /count = 4/.test(c) ? null : 'It shows 12. But try it with the lines that were there.'), hint: 'Python works out the total once, at the line where it stands. What was in count at that moment?', why: 'A spreadsheet works everything out again when a number changes. A program does it only when it comes to the line.' },
+    ]);
+  },
+});
+
+act('higher', {
+  t: 'Higher or lower?', dots: 2, ab: '“Higher or lower?”',
+  p: 'Python has a secret number from 1 to 60. After each guess, it says higher or lower. Find the number with at most 6 guesses, in two games one after another.',
+  build(work, api) {
+    let streak = 0; const area = h('div'); work.append(area);
+    function fresh() {
+      const secret = int(1, 60), log = [], i = h('input', { type: 'text', inputMode: 'numeric', autocomplete: 'off', size: 5 }), out = h('div'), bar = h('div'); let lo = 1, hi = 60;
+      const strip = () => bar.replaceChildren(svg(620, 40, { class: 'fig', style: 'max-width:620px', 'aria-label': `The number can be from ${lo} to ${hi}.` }, g('rect', { x: 10, y: 8, width: 600, height: 16, fill: '#E3E8ED' }), g('rect', { x: 10 + (lo - 1) * 10, y: 8, width: (hi - lo + 1) * 10, height: 16, fill: '#0B7A75' }), log.map(([v]) => g('path', { d: `M${5 + v * 10} 3V29`, stroke: '#E4572E', 'stroke-width': 3 })), g('text', { x: 10, y: 39, 'font-size': 12 }, '1'), g('text', { x: 610, y: 39, 'font-size': 12, 'text-anchor': 'end' }, '60')));
+      const form = h('form.nums', { onsubmit: (e) => {
+        e.preventDefault(); const v = Number(i.value); if (!/^\d+$/.test(i.value.trim()) || v < 1 || v > 60) return api.no('Type a whole number from 1 to 60.');
+        const could = v >= lo && v <= hi; i.value = ''; if (v < secret) lo = Math.max(lo, v + 1); if (v > secret) hi = Math.min(hi, v - 1); log.push([v, v === secret ? 'You have it!' : v < secret ? 'Higher' : 'Lower']); out.replaceChildren(table(['Guess', 'Python says'], log, '.tight')); strip();
+        if (v === secret) { form.remove(); if (log.length > 6) { streak = 0; return api.no(`You have it, after ${log.length} guesses. How could each guess throw away more numbers?`); } streak++; const t = `Found with ${some(log.length, 'guess', 'guesses')}.`; return streak >= 2 ? api.win(`${t} If you always guess in the middle, 60 numbers become at most 30, then 15, 7, 3 and 1. So 6 guesses are always enough. With one more guess, you could even search through 127 numbers.`) : api.say(`${t} One more game.`, 'good'); }
+        api.say(could ? `The number is from ${lo} to ${hi}. That leaves ${some(hi - lo + 1, 'number')}.` : 'You knew already that it could not be this one. Look at the green part.');
+      } }, h('label.num', {}, 'Your guess ', i), h('button.main', {}, 'Guess'));
+      strip(); area.replaceChildren(bar, form, out, row(btn('A new game', () => { if (log.length && log.at(-1)[1] !== 'You have it!') streak = 0; api.say(''); fresh(); })));
+    }
+    fresh();
+  },
+});
+
+act('race', {
+  t: 'Race to the lighthouse', dots: 2, ab: 'The game “Be the computer” and “Think about the program”',
+  p: 'You are the computer. Roll, follow the program, and type the new total. When the loop is over, show the last line. Can you do it without a mistake?',
+  build(work, api) {
+    const code = 'total = 0\nwhile total < 15:\n    roll = int(input("Your roll? "))\n    if roll > 4:\n        total = total + roll\n    elif roll > 2:\n        total = total + 3\n    else:\n        total = total - 1\nprint("I am at the lighthouse!")', area = h('div'); work.append(h('div.two', {}, pyCode(code), area));
+    function fresh() {
+      let total = 0, roll = 0, slips = 0; const log = [], head = h('p'), ask = h('div'), out = h('div');
+      const next = (r) => (r > 4 ? total + r : r > 2 ? total + 3 : total - 1);
+      const slip = (t) => { slips++; api.no(t); };
+      const draw = () => {
+        head.replaceChildren(h('b.big', {}, total), ' is in total.'); out.replaceChildren(log.length ? table(['Roll', 'total'], log, '.tight.low') : '');
+        if (!roll) return ask.replaceChildren(row(btn('Ask for a roll', () => { if (total >= 15) return slip(`Look at line 2. Is ${total} below 15?`); roll = int(1, 6); api.say(''); draw(); }, '.main'), btn('Show the last line', () => { if (total < 15) return slip(`Not yet. ${total} is below 15, so the loop goes on.`); ask.replaceChildren(row(btn('Run it again', () => { api.say(''); fresh(); }))); slips ? api.no(`You are there after ${log.length} rolls, with ${some(slips, 'slip')}. A computer makes none. Try again!`) : api.win(`You are there after ${log.length} rolls, without a slip. Line 2 was asked ${log.length + 1} times: once before each roll, and once more to stop.`); })));
+        const i = h('input', { type: 'text', autocomplete: 'off', size: 5 }); ask.replaceChildren(h('p', {}, 'The roll is ', h('b.big', {}, roll)), h('form.nums', { onsubmit: (e) => { e.preventDefault(); const v = Number(i.value.replace('−', '-')); if (!i.value.trim() || Number.isNaN(v)) return api.no('Type the new total.'); if (v !== next(roll)) return slip(roll > 4 ? `${roll} is more than 4. So line 5 runs, and all the others are skipped.` : roll > 2 ? `Is ${roll} more than 4? No. More than 2? Yes. So line 7 runs.` : `${roll} is not more than 4, and not more than 2. So line 9 runs.`); total = v; log.push([roll, total]); roll = 0; api.say(''); draw(); } }, h('label.num', {}, 'New total: ', i), h('button.main', {}, 'Check')));
+      };
+      area.replaceChildren(head, ask, out); draw();
+    }
+    fresh();
+  },
+});
+
 unit({ id: 'unit5', lessons: [
   { t: 'Find the parts of a story', course: 'badang-1', acts: ['walk', 'paths'] },
-  { t: 'From blocks to words', course: 'badang-2', acts: ['note', 'box'] },
+  { t: 'From blocks to words', course: 'badang-2', acts: ['note', 'box', 'swap'] },
   { t: 'One choice, two paths', course: 'badang-3', acts: ['spaces', 'doors', 'ladder'] },
-  { t: 'Again, and again', course: 'badang-4', acts: ['turns', 'muddle', 'word'] },
+  { t: 'Again, and again', course: 'badang-4', acts: ['turns', 'race', 'higher', 'muddle', 'word'] },
   { t: 'It sounds right', course: 'badang-5', acts: ['writer', 'claims'] },
   { t: 'Watch somebody get stuck', course: 'badang-6', acts: ['require', 'polite', 'story'] },
 ] });
