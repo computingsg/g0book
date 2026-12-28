@@ -96,7 +96,7 @@ input[type=range] { width: 170px; height: 46px; accent-color: var(--main); }
 @media (prefers-reduced-motion: reduce) { .spin { transition: none; } }
 @media print {
   @page { size: A4; margin: 14mm; }
-  .band, main:not(.teach) > *:not(.paper), footer { display: none !important; }
+  .band, main:not(.teach, .units) > *:not(.paper), main:not(.units) ~ footer { display: none !important; }
   main.teach > *:not(#planner) { display: none !important; } main.teach > #planner { display: block !important; } #planner > *:not(.sheet) { display: none; }
   .sheet { border: 0; padding: 0; } .t { font-size: 10.5pt; } .t tr { break-inside: avoid; } .t a { color: inherit; text-decoration: none; font-weight: 700; }
   .paper { display: block; text-align: center; }

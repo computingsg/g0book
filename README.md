@@ -5,7 +5,9 @@ The website of the G0 Computing book for Secondary 1 and 2, by ComputingSG. A co
 Live site: https://computing.sg/g0book/
 
 - `index.html`: the home page, with links for each unit
+- `unit1/` to `unit4/`, `heat1/` and `heat2/`: the activities of each unit. `assets/play.js` holds the parts that they share. A link such as `unit1/#robot` opens one activity, and `unit1/#3` opens a lesson. The books will print these addresses, so please keep them
 - `wheel/`: the beat wheel of Unit 1. A wheel is kept in the address of the page, as 1s and 0s
+- `cards/`: the secret card show of Unit 3
 - `teachers/`: a flexible curriculum for schools, with a planner. `lessons.js` holds the 56 lessons, and `planner.js` holds what each lesson needs and the lessons of each focus
 
 The lessons of the G0 course are in [bettercomputing](https://github.com/computingsg/bettercomputing). Put only things that belong to the book here.
