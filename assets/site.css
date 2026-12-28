@@ -27,7 +27,7 @@ a { color: var(--main); }
 .unit { border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 14px 0; }
 .unit ol { margin: 8px 0 0; padding-left: 24px; columns: 2; column-gap: 36px; }
 .soon { color: var(--grey); }
-footer { margin: 56px 0 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--grey); }
+footer.wrap { margin-top: 56px; margin-bottom: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--grey); }
 @media (max-width: 760px) { .hero { grid-template-columns: 1fr; gap: 18px; } .unit ol { columns: 1; } }
 
 /* the beat wheel */
