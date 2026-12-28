@@ -105,3 +105,4 @@ input[type=range] { width: 170px; height: 46px; accent-color: var(--main); }
   .paper .cell { fill: #fff; stroke-width: 1; }
   .paper .cell.on0, .paper .cell.on1, .paper .cell.on2 { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+.unit ol.nos { list-style: none; padding-left: 0; } .nos li { padding-left: 4em; text-indent: -4em; } .nos b { display: inline-block; width: 4em; text-indent: 0; }
