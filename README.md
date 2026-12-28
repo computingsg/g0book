@@ -6,6 +6,7 @@ Live site: https://computing.sg/g0book/
 
 - `index.html`: the home page, with links for each unit
 - `wheel/`: the beat wheel of Unit 1. A wheel is kept in the address of the page, as 1s and 0s
+- `teachers/`: a flexible curriculum for schools, with a planner. `lessons.js` holds the 56 lessons, and `planner.js` holds what each lesson needs and the lessons of each focus
 
 The lessons of the G0 course are in [bettercomputing](https://github.com/computingsg/bettercomputing). Put only things that belong to the book here.
 
