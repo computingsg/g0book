@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The beat wheel: G0 Computing, Unit 1</title>
+<meta name="description" content="Colour a wheel, hear its rhythm, turn two wheels together, and print a blank one to cut out.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The beat wheel: G0 Computing, Unit 1">
+<meta property="og:description" content="Colour a wheel, hear its rhythm, turn two wheels together, and print a blank one to cut out.">
+<meta property="og:url" content="https://computing.sg/g0book/wheel/">
+<meta property="og:image" content="https://computing.sg/g0book/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kaya stands outside the music room with a notebook and listens to four students playing the kompang.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=1">
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="logo" href="../">computing<b>‹SG›</b></a>
+<h1 style="margin-top:12px">The beat wheel</h1><p>Unit 1 of <a href="../">G0 Computing (The Missing Years)</a></p></div></header>
+<main class="wrap">
+<p>Tap a box to colour it. One slice is one beat, and the thick frame shows the beat that is playing now. If you cannot use sound, watch the three lamps under the wheel.</p>
+<div class="tools"><button type="button" class="main" id="play">Play</button>
+<label><span>Speed: <b id="bpm">100</b> beats in a minute</span><input type="range" id="speed" min="40" max="180" step="5" value="100"></label>
+<button type="button" id="two">Add a second wheel</button><button type="button" id="clear">Clear</button><button type="button" id="print">Print a blank wheel</button></div>
+<div class="wheels"><section class="w" id="w0"><div class="tools" style="margin-top:0"><label>First wheel<select></select></label></div><div class="pic"></div><table class="rows" aria-label="First wheel as 1s and 0s"></table></section><section class="w" id="w1" hidden><div class="tools" style="margin-top:0"><label>Second wheel<select></select></label></div><div class="pic"></div><table class="rows" aria-label="Second wheel as 1s and 0s"></table></section></div>
+<section class="box" id="meet" hidden><h3>When do they meet?</h3>
+<p><span id="sizes"></span> Both start at 1 and turn one slice on every beat. After how many beats are both back at 1 for the first time?</p>
+<form id="guess"><p><label>My prediction: <input id="beats" type="number" min="1" inputmode="numeric" required></label> <button>Check</button></p></form>
+<p class="say" id="said" role="status"></p><p id="count"></p></section>
+<section class="box" style="background:var(--cream)"><h3>Things to try</h3>
+<ul style="margin:6px 0 0;padding-left:22px"><li>Play a rhythm from the book. Can you still follow it if somebody else changes the speed?</li><li>Make the clap fill every space that the tap leaves empty. What do you notice about the 1s and 0s?</li><li>Copy the address of this page and send it to a friend. It holds your wheel. Look at the address. Can you find your rhythm in it?</li></ul></section>
+<div class="paper"></div>
+</main>
+<footer class="wrap">© 2026 ComputingSG. A community guide, not official advice. Text and pictures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. Code: <a href="https://github.com/computingsg/g0book/blob/main/LICENSE-CODE.txt">MIT</a>.</footer>
+<script src="wheel.js?v=1"></script>
+</body>
+</html>

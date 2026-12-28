@@ -1,0 +1,70 @@
+/* G0 Computing (The Missing Years), the book's website */
+@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url(fonts/Poppins-Medium.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(fonts/Poppins-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url(fonts/Poppins-Bold.woff2) format("woff2"); }
+/* Atkinson has a slash in its zero, which is confusing next to 1s and 0s, so all digits come from Poppins */
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url(fonts/AtkinsonHyperlegible-Regular.woff2) format("woff2"); unicode-range: U+0-2F, U+3A-10FFFF; }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url(fonts/AtkinsonHyperlegible-Bold.woff2) format("woff2"); unicode-range: U+0-2F, U+3A-10FFFF; }
+:root { --ink: #1B2A4B; --main: #0B7A75; --pale: #E4F3F1; --coral: #C9431F; --sun: #FFC93C; --cream: #FFF8E7; --grey: #5B6472; --line: #C9D3DC; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; font: 400 18px/1.55 "Atkinson Hyperlegible", Poppins, system-ui, sans-serif; }
+h1, h2, h3, button, select, .logo, .k { font-family: Poppins, system-ui, sans-serif; }
+h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.12; margin: 0 0 8px; }
+h2 { font-size: 25px; color: var(--main); margin: 40px 0 8px; }
+h3 { font-size: 18px; margin: 0 0 4px; }
+a { color: var(--main); }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.logo { font-weight: 500; font-size: 17px; text-decoration: none; color: inherit; }
+.logo b { color: #E50A2A; font-weight: 700; }
+.band .logo b { color: #FFD9A8; }
+.band { background: var(--main); color: #fff; padding: 18px 0 22px; }
+.band a { color: #fff; }
+.band p { margin: 6px 0 0; }
+.hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 36px; align-items: center; padding-top: 28px; padding-bottom: 8px; }
+.hero img { width: 100%; height: auto; border-radius: 16px; display: block; }
+.go { display: inline-block; background: var(--sun); color: var(--ink); border-radius: 10px; padding: 11px 18px; font: 600 17px Poppins, sans-serif; text-decoration: none; }
+.unit { border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 14px 0; }
+.unit ol { margin: 8px 0 0; padding-left: 24px; columns: 2; column-gap: 36px; }
+.soon { color: var(--grey); }
+footer { margin: 56px 0 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--grey); }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; gap: 18px; } .unit ol { columns: 1; } }
+
+/* the beat wheel */
+.tools { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; margin: 18px 0 6px; }
+.tools label { display: grid; gap: 3px; font-size: 15px; }
+button, select { font-size: 16px; font-weight: 600; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 9px 15px; min-height: 46px; cursor: pointer; }
+button.main { background: var(--sun); min-width: 118px; }
+button:disabled { opacity: .5; cursor: default; }
+input[type=range] { width: 170px; height: 46px; accent-color: var(--main); }
+.wheels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; margin-top: 10px; }
+.w { min-width: 0; }
+.w svg { display: block; width: 100%; max-width: 470px; margin: 0 auto; touch-action: manipulation; }
+.cell { stroke: var(--ink); stroke-width: 1.2; fill: #fff; cursor: pointer; }
+.cell:hover { fill: #EEF3F6; }
+.cell.on0 { fill: #0B7A75; } .cell.on1 { fill: #E4572E; } .cell.on2 { fill: #F2B51D; }
+.cell:focus { outline: none; }
+.cell:focus-visible { stroke: #E50A2A; stroke-width: 5; }
+.num { font: 600 17px Poppins, sans-serif; fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.win { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; pointer-events: none; }
+.spin { transition: transform .12s ease-out; }
+.rows { width: 100%; max-width: 470px; margin: 10px auto 0; border-collapse: collapse; font-size: 16px; }
+.rows td { padding: 3px 6px; } .rows td:last-child { font-family: Poppins, sans-serif; letter-spacing: .12em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lamp { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); vertical-align: -3px; margin-right: 7px; background: #fff; }
+.lamp.l0 { background: #0B7A75; } .lamp.l1 { background: #E4572E; } .lamp.l2 { background: #F2B51D; }
+.box { background: var(--pale); border-radius: 14px; padding: 16px 20px; margin: 26px 0 0; }
+.box p { margin: 6px 0; }
+.box input { font: 600 18px Poppins, sans-serif; width: 92px; padding: 7px 10px; border: 2px solid var(--ink); border-radius: 10px; color: var(--ink); }
+.say { min-height: 1.6em; font-weight: 700; }
+[hidden] { display: none !important; }
+.paper { display: none; }
+@media (max-width: 640px) { button, select { padding: 9px 12px; } .wheels { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .spin { transition: none; } }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  .band, main > *:not(.paper), footer { display: none !important; }
+  .paper { display: block; text-align: center; }
+  .paper svg { width: 162mm; height: 162mm; }
+  .paper .cell { fill: #fff; stroke-width: 1; }
+  .paper .cell.on0, .paper .cell.on1, .paper .cell.on2 { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
