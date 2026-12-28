@@ -36,7 +36,7 @@ try { ticks = new Set(JSON.parse(localStorage.getItem('g0-ticks') || '[]')); } c
 
 function unit({ id, lessons }) {
   const nav = document.querySelector('#lessons'), main = document.querySelector('#work');
-  const built = new Map();
+  const built = new Map(), no = (i) => (/^unit/.test(id) ? `${id.slice(4)}.${i + 1}` : /^heat/.test(id) ? `HW${id.slice(4)}.${i + 1}` : `${i + 1}`); // 5.2 or HW3.1, as in the books
   const mark = () => nav.querySelectorAll('a').forEach((a, i) => {
     const all = lessons[i].acts, n = all.filter((x) => ticks.has(`${id}/${x}`)).length;
     a.querySelector('small').textContent = n ? `${n} of ${all.length} done` : some(all.length, 'activity', 'activities');
@@ -65,7 +65,7 @@ function unit({ id, lessons }) {
     stopAll();
     lessons.forEach((l, i) => {
       if (i === n && !built.has(i)) {
-        const sec = h('section.lesson', { id: `lesson-${i + 1}` }, h('h2', { tabIndex: -1 }, l.no === 0 ? l.t : `${i + 1}  ${l.t}`), l.p ? h('p', {}, l.p) : null);
+        const sec = h('section.lesson', { id: `lesson-${i + 1}` }, h('h2', { tabIndex: -1 }, l.no === 0 ? l.t : `${no(i)}  ${l.t}`), l.p ? h('p', {}, l.p) : null);
         main.append(sec); built.set(i, sec);
         l.acts.forEach((x) => sec.append(card(x)));
         if (l.course) sec.append(h('p.more', {}, 'Want more? The ', h('a', { href: `https://computing.sg/bettercomputing/g0/#${l.course}` }, 'partner of this lesson on our G0 course'), ' has other questions on the same idea.'));
@@ -81,7 +81,7 @@ function unit({ id, lessons }) {
     const i = lessons.findIndex((l) => l.acts.includes(name));
     show(Math.max(i, 0), i >= 0 ? name : null);
   }
-  nav.append(...lessons.map((l, i) => h('a', { href: `#${i + 1}` }, h('b', {}, i + 1), h('span', {}, l.t, h('small')))));
+  nav.append(...lessons.map((l, i) => h('a', { href: `#${i + 1}` }, h('b', {}, no(i)), h('span', {}, l.t, h('small')))));
   mark(); go(true);
   addEventListener('hashchange', () => go(false));
 }
@@ -118,6 +118,19 @@ function numbers(work, api, make, { next = 'Another one' } = {}) {
       api.no(x.hint(v));
     } }, ins.map((i) => i[0]), h('button.main', {}, 'Check'));
     area.replaceChildren(...[x.q].flat(), form, row(btn(next, () => { api.say(''); fresh(); })));
+  }
+  fresh();
+}
+// Questions with one word or a short text to type. make() gives { q, label, ans, hint, why }. Capital letters and spaces do not matter.
+function words(work, api, make, { next = 'Another one', goal = 1 } = {}) {
+  const area = h('div'), tidy = (t) => t.toUpperCase().replace(/[^A-Z0-9]/g, ''); let streak = 0; work.append(area);
+  function fresh() {
+    const x = make(), i = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, size: Math.max(9, x.ans.length + 3) }); let missed = false;
+    area.replaceChildren(...[x.q].flat(), h('form.nums', { onsubmit: (e) => {
+      e.preventDefault(); const v = tidy(i.value); if (!v) return api.no('Type your answer first.');
+      if (v !== tidy(x.ans)) { missed = true; streak = 0; return api.no(typeof x.hint === 'function' ? x.hint(v) : x.hint); }
+      if (!missed) streak++; if (streak >= goal) return api.win(x.why + (goal > 1 ? ` That is ${streak} in a row.` : '')); api.say(`${x.why} ${goal - streak} more in a row.`, 'good'); fresh();
+    } }, h('label.num', {}, `${x.label} `, i), h('button.main', {}, 'Check')), row(btn(next, () => { api.say(''); fresh(); })));
   }
   fresh();
 }

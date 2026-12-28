@@ -5,7 +5,7 @@
 .unithero h1 { margin: 26px 0 6px; max-width: 13em; } .unithero p { margin: 0; max-width: 25em; font-size: 19px; }
 #lessons { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 22px 0 0; }
 #lessons a { display: flex; gap: 10px; align-items: flex-start; border: 2px solid var(--line); border-radius: 12px; padding: 9px 12px; text-decoration: none; color: var(--ink); font: 600 15px/1.3 Poppins, sans-serif; }
-#lessons a b { color: var(--main); font-size: 19px; line-height: 1.1; } #lessons small { display: block; font-weight: 500; font-size: 13px; color: var(--grey); margin-top: 2px; }
+#lessons a b { color: var(--main); font-size: 18px; line-height: 1.1; } #lessons small { display: block; font-weight: 500; font-size: 13px; color: var(--grey); margin-top: 2px; }
 #lessons a:hover { border-color: var(--main); } #lessons a[aria-current] { background: var(--main); border-color: var(--main); color: #fff; } #lessons a[aria-current] :is(b, small) { color: #fff; }
 .lesson h2 { margin-top: 30px; font-size: 29px; white-space: pre-wrap; } .lesson :is(h2, h3):focus { outline: none; box-shadow: none; }
 .act { border: 1.5px solid var(--line); border-radius: 16px; padding: 20px 24px 16px; margin: 18px 0; scroll-margin-top: 12px; min-width: 0; }
@@ -30,7 +30,7 @@
 .big { font: 700 34px/1.1 Poppins, sans-serif; color: var(--main); } .code { font: 600 21px Poppins, sans-serif; letter-spacing: .2em; font-variant-numeric: tabular-nums; }
 .msg { background: #EEF1F5; border-radius: 14px 14px 14px 3px; padding: 12px 17px; max-width: 34em; margin: 10px 0; } .msg b { display: block; font: 600 13.5px Poppins, sans-serif; color: var(--grey); }
 .sort { list-style: none; margin: 0; padding: 0; } .sort li { border-top: 1px solid var(--line); padding: 12px 0; } .sort p { margin: 0; } .sort .note { color: var(--grey); margin-top: 7px; font-size: 16.5px; } .sort .ok button { cursor: default; } .sort .ok .note { color: var(--main); }
-.act .t { font-size: 16.5px; } .act .t td b { font-weight: 700; } .t tr.hot td { background: var(--cream); } .t.tight { width: auto; } .t td.miss, .t tr.miss td { background: #FDECEE; }
+.act .t { font-size: 16.5px; } .act .t td b { font-weight: 700; } .t tr.hot td { background: var(--cream); } .t.tight { width: auto; } .t.low td { padding-top: 4px; padding-bottom: 4px; } .t td.miss, .t tr.miss td { background: #FDECEE; }
 /* rhythm boxes */
 .beats { display: grid; grid-template-columns: repeat(8, minmax(0, 46px)); gap: 6px; } .beats > div { min-width: 0; text-align: center; } .beats.small { grid-template-columns: repeat(8, minmax(0, 27px)); gap: 4px; }
 .beats i { font: 500 13px Poppins, sans-serif; color: var(--grey); }
@@ -56,6 +56,15 @@
   .act { padding: 16px 14px 12px; } .side { grid-template-columns: 1fr; } .unithero .shade { background: rgba(8, 60, 60, .82); padding-bottom: 24px; } .unithero p { font-size: 17px; }
   #lessons { grid-template-columns: repeat(2, 1fr); gap: 6px; } #lessons a { font-size: 13.5px; padding: 8px 9px; gap: 7px; } #lessons small { font-size: 12px; }
 }
+/* Python */
+.py, .edit2, .screen, .act .scr, .act textarea { font: 500 16px/1.6 ui-monospace, "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospace; }
+.py { background: #F6F8FA; border: 1.5px solid var(--line); border-radius: 10px; margin: 10px 0; padding: 9px 12px 9px 46px; overflow-x: auto; max-width: 640px; } .py li::marker { color: var(--grey); font-size: 13.5px; } .py code { white-space: pre; font: inherit; background: none; padding: 0; } .py li.now, .gut .now { background: #FFE9A8; } .py li.bad, .gut .bad { background: #F8C9CF; }
+.pk { color: #6A2FB5; font-weight: 700; } .ps { color: #0B6B3A; } .pc { color: #5B6675; }
+.pybox { max-width: 640px; min-width: 0; } .edit2 { display: grid; grid-template-columns: 40px minmax(0, 1fr); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin: 10px 0; } .gut { background: #EEF1F5; color: #5B6675; text-align: right; padding: 9px 0; } .gut span { display: block; padding-right: 9px; }
+.edit2 textarea { border: 0; border-radius: 0; padding: 9px 10px; margin: 0; resize: none; white-space: pre; overflow-x: auto; overflow-y: hidden; width: 100%; color: var(--ink); background: #fff; display: block; } .edit2:focus-within { box-shadow: 0 0 0 4px var(--sun); } .edit2 textarea:focus { outline: none; box-shadow: none; }
+.screen { background: #142033; color: #fff; border-radius: 10px; padding: 11px 15px; min-height: 58px; max-height: 330px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; } .screen .typed { color: #FFD24D; } .screen form { display: flex; gap: 8px; margin: 6px 0; max-width: 380px; } .screen input { flex: 1; min-width: 0; } .screen .over { color: #B9C4CE; font-size: 14.5px; }
+.fault { background: #FDECEE; color: #5A0F1B; border-radius: 8px; padding: 9px 12px; margin-top: 6px; } .fault p { margin: 6px 0 0; font: 400 16px/1.45 "Atkinson Hyperlegible", Poppins, sans-serif; color: var(--ink); }
+.vars { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; } .vars .box { border: 1.5px solid var(--ink); border-radius: 7px; padding: 2px 10px; font-size: 15.5px; } .act .scr { white-space: pre-wrap; font-size: 14.5px; line-height: 1.45; } .act .ans { border: 2px solid var(--ink); border-radius: 10px; padding: 8px 11px; max-width: 100%; color: var(--ink); }
 .printsheet { display: none; }
 @media print {
   body.sheeting .paper { display: block; text-align: left; } body.sheeting main > *:not(.paper), body.sheeting .unithero, body.sheeting footer { display: none !important; } .b { print-color-adjust: exact; -webkit-print-color-adjust: exact; }

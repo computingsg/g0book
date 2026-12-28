@@ -1,0 +1,129 @@
+// Look back: partners of the four trails in the textbook, and of the two reviews in the Activities Book. Every lock is new each time.
+'use strict';
+const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', moved = (t, k) => [...t].map((c) => (ABC.includes(c) ? ABC[(ABC.indexOf(c) + k + 26) % 26] : c)).join('');
+const stop = (n, title, link, ...kids) => h('div.tile', { style: 'margin:12px 0' }, h('h4', {}, `Stop ${n}: ${title}`), ...kids, link ? h('p', {}, h('small', {}, 'Stuck? Play ', h('a', { href: `../${link[0]}` }, link[1]), ', and come back.')) : null);
+const small = (size = 4) => h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', size });
+const askBox = (label, i) => h('p', {}, h('label.num', {}, `${label} `, i));
+
+act('digits', {
+  t: 'A lock with five digits', dots: 2, book: 'Trail 1: the drum cupboard', p: 'The boat race begins soon, and the drums for the boats are locked in. Each stop gives one digit. Try each one from memory first.',
+  build(work, api) {
+    const area = h('div'); work.append(area);
+    function fresh() {
+      const row1 = until(() => range(8).map(() => int(0, 1)).join(''), (r) => { const n = r.split('1').length - 1; return n > 1 && n < 5; }), d1 = (row1.split('1').length - 1) * 2 - 1, [a, b] = pick([[2, 3], [2, 4], [2, 6], [3, 6], [4, 8]]), d2 = lcm(a, b) + 1, avg = int(3, 8), t = until(() => range(4).map(() => avg + int(-3, 3)), (l) => sum(l) === avg * 4 && l.every((x) => x > 0) && new Set(l).size > 2), n = int(4, 9), w = int(1, n - 1), ends = until(() => range(3).map(() => int(1, 9)), (l) => new Set(l).size === 3), kind = int(0, 2), ans = [d1, d2, avg, w, ends[kind]], ins = ans.map(() => small(2)); ins.forEach((i) => { i.inputMode = 'numeric'; i.maxLength = 1; });
+      area.replaceChildren(
+        stop(1, 'Count the strikes', ['unit1/#3', 'lesson 1.3'], h('p', {}, `1 is a strike, and 0 is a rest. You play this row two times. But the very last strike is left out. How many strikes are there?`), h('p.code', {}, row1), askBox('Digit 1:', ins[0])),
+        stop(2, 'Two paddles meet', ['unit1/#lamps', '“When do they meet again?”'], h('p', {}, `The front drum strikes on beat 1, and then on every ${['', '', 'second', 'third', 'fourth'][a]} beat. The back drum strikes on beat 1, and then on every ${{ 3: 'third', 4: 'fourth', 6: 'sixth', 8: 'eighth' }[b]} beat. On which beat do they next strike together?`), askBox('Digit 2:', ins[1])),
+        stop(3, 'The way to the river', ['unit2/#average', 'the average in Unit 2'], h('p', {}, `The walk took ${t.join(', ')} minutes. A machine takes the average as its guess for the next walk. What does it guess?`), askBox('Digit 3:', ins[2])),
+        stop(4, 'The boxes on the wall', ['unit2/#3', 'lesson 2.3'], h('p', {}, `${n} screens show the start time. ${n - w === 1 ? 'One of them gets' : `${n - w} of them get`} it from server A, and ${w === 1 ? 'one gets' : `${w} get`} it from server B. Server A has just stopped, and the time is changed. How many screens can show the new time?`), askBox('Digit 4:', ins[3])),
+        stop(5, 'The chart at the door', ['heat1/#follow', '“Follow the chart”'], h('ol', {}, h('li', {}, 'Is the screen empty? Yes: the digit is ', h('b', {}, ends[0]), '. No: go on.'), h('li', {}, 'Is it more than 30? Yes: the digit is ', h('b', {}, ends[1]), '. No: the digit is ', h('b', {}, ends[2]), '.')), h('p', {}, ['The screen shows nothing at all.', 'The screen shows 31.', 'The screen shows exactly 30.'][kind]), askBox('Digit 5:', ins[4])),
+        h('p', {}, h('b', {}, `Check it yourself: the five digits add up to ${sum(ans)}.`)), row(btn('Open the lock', () => { const v = ins.map((i) => i.value.trim()); if (v.some((x) => !/^\d$/.test(x))) return api.no('Every stop needs one digit.'); const bad = v.filter((x, i) => +x !== ans[i]).length; if (!bad) return api.win(`${v.join(' ')}. The lock is open! Which stop did you have to look up? That is the one to try again next week.`); api.no(sum(v.map(Number)) !== sum(ans) ? `The lock stays shut. Your digits add up to ${sum(v.map(Number))}. Which stop would you check first?` : 'The sum is right, but the lock stays shut. So at least two digits are wrong, and the mistakes cancel each other out. A check like this can miss something.'); }, '.main'), btn('A new lock', () => { api.say(''); fresh(); })));
+    }
+    fresh();
+  },
+});
+
+act('sure', {
+  t: 'How sure are you?', dots: 1, ab: 'Review 1: “How sure are you?” and Review 2', p: 'Is the sentence true? And are you sure, or are you guessing? Answer all ten. The table at the end tells you what to learn next.',
+  build(work, api) {
+    const L = [
+      ['Four bits can make 16 different patterns.', 1, '2 × 2 × 2 × 2 = 16.', 'unit1/#2'], ['“Repeat 3: drum, drum, rest” has six strikes.', 1, 'Two strikes, three times.', 'unit1/#4'], ['A program with more blocks always does more.', 0, 'A loop can do a lot with a few blocks.', 'unit1/#4'], ['One lamp blinks every 4 seconds, and one every 6. After blinking together, they meet again after 24 seconds for the first time.', 0, 'They meet after 12 seconds already.', 'unit1/#5'], ['The beep of a machine is an input.', 0, 'The machine gives it to you, so it is an output.', 'unit2/#1'], ['If two rooms on the same line lose the network and all the others work, look at the line first.', 1, 'It is the part that only these rooms share.', 'unit2/#3'], ['A long password of simple words can be stronger than a short one with strange signs.', 1, 'Length gives a thief more to try.', 'unit2/#6'], ['A machine that learns the average of many mornings knows that today is a holiday.', 0, 'It knows only what is in its data.', 'unit2/#5'], ['A code sent to your phone may be told to the bank if it calls.', 0, 'Never. A real bank does not ask for it.', 'unit2/#6'], ['An empty screen means that the value is low.', 0, 'It means that nobody knows the value.', 'heat1/#2'],
+      ['Two bits for each pixel are enough for four colours.', 1, 'Two bits have four patterns.', 'unit3/#2'], ['Red light and green light together look yellow.', 1, 'For light, yes. For paint, it is different.', 'unit3/#2'], ['A picture with twice the width and twice the height needs twice as many bytes.', 0, 'It needs four times as many.', 'unit3/#3'], ['After “set x to 3” and “set x to 8”, x is 11.', 0, 'Set puts in a new value. x is 8.', 'unit3/#4'], ['The average of 2, 2, 2 and 14 is 5, although nobody has 5.', 1, '20 ÷ 4 = 5. One large value has pulled it up.', 'unit4/#5'], ['If the axis of a chart begins at 90, small differences look large.', 1, 'You see only the tops of the bars.', 'unit4/#6'], ['An empty answer in a survey counts as 0.', 0, 'You do not know the answer, so leave it out, and say so.', 'unit4/#3'], ['Ten heads in a row prove that a coin is not fair.', 0, 'It is rare, but it can happen by luck.', 'unit4/#6'], ['A sensor that is always 3 too low can be corrected.', 1, 'Add 3 each time.', 'heat2/#1'], ['Measuring more often always finds more.', 0, 'If the value changes slowly, you only get more of the same, and the battery gets empty.', 'heat2/#2'],
+    ]; const area = h('div'); work.append(area);
+    function fresh() {
+      const l = shuffle(L).slice(0, 10), a = l.map(() => ({ t: null, s: null })), items = l.map(([t], i) => h('li', {}, h('p', {}, t), h('div', { style: 'display:flex;flex-wrap:wrap;gap:4px 26px' }, choose('It is', [[1, 'true'], [0, 'not true']], null, (v) => { a[i].t = v; }), choose('I am', [[1, 'sure'], [0, 'not sure']], null, (v) => { a[i].s = v; })))), list = h('ul.sort', {}, items), out = h('div');
+      area.replaceChildren(list, row(btn('Show me', () => { const open = a.filter((x) => x.t === null || x.s === null).length; if (open) return api.no(`${some(open, 'sentence')} without both answers.`); const n = (ok, s) => l.filter((x, i) => (x[1] === a[i].t) === ok && !!a[i].s === s).length; items.forEach((li, i) => { const ok = l[i][1] === a[i].t; li.append(h('p.note', {}, ok ? '✓ ' : '✗ ', `${l[i][1] ? 'True' : 'Not true'}. ${l[i][2]} `, ok ? '' : h('a', { href: `../${l[i][3]}` }, 'Try it again here'))); li.querySelectorAll('button').forEach((b) => { b.disabled = true; }); }); const r = n(false, true); out.replaceChildren(table(['', 'I was sure', 'I was not sure'], [['Right', n(true, true), n(true, false)], ['Wrong', h('b', {}, r), n(false, false)]], '.tight')); api.win(r ? `The most useful number is ${r}: you were sure, and it was wrong. If you are not sure, you look it up. If you are sure, you do not. So begin with ${r === 1 ? 'this sentence' : 'these sentences'}.` : n(true, false) > 2 ? 'You were never sure and wrong. You know more than you think: some answers were right although you were not sure.' : 'You were never sure and wrong. You know what you know, and that is a skill of its own.'); }, '.main'), btn('Ten other sentences', () => { api.say(''); fresh(); })), out);
+    }
+    fresh();
+  },
+});
+
+act('thinking', {
+  t: 'What was Mira thinking?', dots: 2, ab: 'Review 1: “Mark this page” and “Say it so that it helps”', p: 'You are the teacher. Mira’s answers are wrong, but each of them has a reason. Which one? If you know it, you can help her.',
+  build(work, api) {
+    const L = [
+      () => { const n = int(3, 6); return [`How many bits do you need for ${n + 3} different signs?`, `${n + 3} bits`, [['One switch for each sign', 1], ['She counted the letters of the signs', 0], ['She forgot that 0 is a pattern', 0]], 'With one bit for each sign, it works, but it is far too much. Ask her: “How many patterns do 2 bits make? And 3 bits?”']; },
+      () => { const a = int(2, 4), l = [a + 1, a + 4, a + 1]; return [`The walks took ${l.join(', ')} minutes. What is the average?`, `${sum(l)} minutes`, [['She added, and did not divide', 1], ['She took the longest walk', 0], ['She divided by the wrong number', 0]], 'Ask her: “Can the average be longer than the longest walk?”']; },
+      () => { const n = int(3, 9) * 10; return [`“More than ${n} people: open the second door.” There are exactly ${n}. Open it?`, 'Yes', [[`She read it as “${n} or more”`, 1], ['She thinks that the door is always open', 0], ['She read the rule from the bottom', 0]], `Ask her: “How many people are more than ${n}? Name the smallest number.”`]; },
+      () => { const n = int(3, 6); return [`How many beats does “repeat ${n}: drum, rest, rest” have?`, `${n} beats`, [['She counted only the drum in each turn', 1], ['She stopped one turn too early', 0], ['She counted the word repeat as a beat', 0]], 'Ask her to tap the program on the table. A rest takes time, too.']; },
+      () => { const w = int(3, 8), k = int(5, 9); return [`“Set score to ${w}. Set score to ${k}.” What is the score?`, `${w + k}`, [['She read “set” as “change by”', 1], ['She took the first value, and not the last', 0], ['She thinks that the score starts at 1', 0]], 'Ask her: “What happens to the old number when a new one goes into the box?”']; },
+      () => { const a = int(3, 6), m = a * 2; return [`One lamp blinks every ${a} seconds, and one every ${m}. They blink together. When do they do it again?`, `After ${a * m} seconds`, [['She multiplied, and did not look for an earlier meeting', 1], ['She added the two numbers', 0], ['She thinks that lamps never meet', 0]], `It is true that they meet then, but not for the first time. Ask her: “What does the first lamp do after ${m} seconds?”`]; },
+      () => { const o = pick([[40, 60], [50, 75]]); return [`Two bars show ${o[0]} and ${o[1]}. The axis begins at ${o[0] - 10}. Is the second value many times as large?`, 'Yes, the bar is much taller', [['She looked at the bars, and not at the axis', 1], ['She mixed up the two bars', 0], ['She thinks that bars cannot show numbers', 0]], 'Ask her: “Where does the axis begin? Draw it again from 0.”']; },
+    ]; let todo = shuffle(L), n = 0, first = true; const area = h('div'); work.append(area);
+    function fresh() { if (!todo.length) todo = shuffle(L); const [q, wrong, o, help] = todo.pop()(); first = true; area.replaceChildren(h('p', {}, h('b', {}, 'The question: '), q), h('div.msg', {}, h('b', {}, 'Mira'), wrong), h('p', {}, 'What was she thinking?'), h('div.cards', {}, shuffle(o).map(([t, ok]) => btn(t, () => { if (!ok) { first = false; return api.no('Try it: would this thinking lead to exactly her answer?'); } n = first ? n + 1 : 0; const s = `Yes. ${help}`; n >= 4 ? api.win(`${s} Four in a row. You would be a good teacher.`) : api.say(s, 'good'); area.append(row(btn('Next answer', () => { api.say(''); fresh(); }, '.main'))); area.querySelectorAll('.cards button').forEach((b) => { b.disabled = true; }); })))); }
+    fresh();
+  },
+});
+
+act('letters', {
+  t: 'A lock with a word', dots: 2, book: 'Trail 2: the box from ten years ago', p: 'A diver has brought up an old box. The lock has five letters. Each stop gives a number, and the number gives a letter: A is 1, B is 2, and so on up to Z, which is 26.',
+  build(work, api) {
+    const area = h('div'); work.append(area); let last;
+    function fresh() {
+      const w = until(() => pick(['PLANT', 'HOUSE', 'DRUMS', 'PIANO', 'HEART', 'DANCE', 'PHONE', 'HOTEL', 'PEARL', 'PAINT', 'HONEY']), (x) => x !== last), N = [...w].map((c) => ABC.indexOf(c) + 1), ins = N.map(() => small(3)); last = w; ins.forEach((i) => { i.inputMode = 'numeric'; });
+      const c = N[1] < 4 ? -int(1, 3) : int(1, Math.min(4, Math.floor((N[1] - 1) / 2) || 1)), turns = N[1] - 2 * c > 0 && N[1] - 3 * c <= 0 ? 2 : 3, s = N[1] - turns * c, bin = N[2].toString(2).padStart(5, '0'), av = until(() => range(4).map(() => N[3] + int(-Math.min(3, N[3] - 1), 3)), (l) => sum(l) === 4 * N[3] && new Set(l).size > 1), e = int(2, 5);
+      area.replaceChildren(
+        stop(1, 'How many patterns?', ['unit3/#1', 'lesson 3.1'], h('p', {}, `One bit has 2 patterns. How many patterns do ${some(Math.log2(N[0]), 'bit')} have?`), askBox('Number 1:', ins[0])),
+        stop(2, 'The counter', ['unit3/#tracer', 'the trace table in Unit 3'], h('p', {}, `Set depth to ${s}. Repeat ${turns} times: change depth by ${String(c).replace('-', '−')}. What is depth at the end?`), askBox('Number 2:', ins[1])),
+        stop(3, 'Five divers', ['unit3/#people', '“You are a number”'], h('p', {}, 'The five divers are worth 16, 8, 4, 2 and 1. A 1 means that the diver stands up. Add up the ones who stand.'), h('p.code', {}, bin), askBox('Number 3:', ins[2])),
+        stop(4, 'Clean, then average', ['unit4/#clean', 'the messy answers in Unit 4'], h('p', {}, 'How many fish did each diver see? Leave out what cannot be used, and take the average of the rest. An empty slip is not a 0.'), h('p', {}, h('b', {}, shuffle([...av.map(String), '(empty)', '−4']).join(' , '))), askBox('Number 4:', ins[3])),
+        stop(5, 'The sensor that is always wrong', ['heat2/#1', 'Heat Watch 2'], h('p', {}, `At 20 °C, our sensor shows ${20 + e}. The error is steady. In the water, it shows ${N[4] + e}. What is the real temperature?`), askBox('Number 5:', ins[4])),
+        row(btn('Turn the numbers into letters', () => { const v = ins.map((i) => Number(i.value)); if (v.some((x) => !(Number.isInteger(x) && x >= 1 && x <= 26))) return api.no('Every stop needs a number from 1 to 26.'); const t = v.map((x) => ABC[x - 1]).join(''); t === w ? api.win(`${w}. The box is open! Inside, there is a photo of the crew. Whom would you ask before you show it to others?`) : api.no(`Your letters are ${t}. That does not open the lock. Which letter does not fit into a word? Go back to that stop.`); }, '.main'), btn('A new lock', () => { api.say(''); fresh(); })));
+    }
+    fresh();
+  },
+});
+
+act('journey', {
+  t: 'Where did the mistake get in?', dots: 2, ab: 'Review 2: “Five stops” and “Stop the press!”', p: 'Every number in a report makes a journey: somebody collects it, cleans it, works something out, shows it and says something about it. At which stop did the mistake get in?',
+  build(work, api) {
+    sorter(work, api, { bins: ['Collect', 'Clean', 'Work out', 'Show', 'Say'], n: 6, items: [
+      ['To find out how noisy the canteen is, we measured on a Sunday.', 0, 'The canteen is empty on Sundays. Nothing later can repair that.'], ['We asked people in the swimming club if they can swim.', 0, 'You asked only people who will say yes.'], ['“1h 30” was changed into 1.3 hours.', 1, 'It is 1.5 hours. The answer was fine before it was cleaned.'], ['We deleted all the answers that surprised us.', 1, 'Leave something out only if it is impossible, and say why.'], ['The sheet adds up B2 to B20, but there are answers down to B26.', 2, 'The data is right, and the formula stops too early.'], ['There were 24 answers, and we divided by 30, because 30 people are in the class.', 2, 'Divide by the number of people who answered.'], ['In the chart, the axis begins at 48, so 50 looks twice as tall as 49.', 3, 'The numbers are right, and the picture misleads.'], ['The two lines in the chart have the same colour, and there are no names.', 3, 'Nobody can see which line is which.'], ['Our street was louder than two others. The headline says: “The loudest street in the country”.', 4, 'Three streets cannot tell you about all the others.'], ['Since we have a new clock, fewer people are late. So the clock did it.', 4, 'Perhaps. Something else may have changed, too.'], ['The scale was not set to 0 before we weighed the bags.', 0, 'Every number is wrong from the beginning.'], ['“none” was counted as a missing answer, and not as 0.', 1, 'Here, none is an answer: it means 0.'],
+    ], end: 'A chart does not get ugly when the data is bad. So go back along the whole journey.' });
+  },
+});
+
+act('note', {
+  t: 'A note without its key', dots: 3, book: 'Trail 3: the note on the board', p: 'A note hangs on the door of the club room. The key is hidden in two programs. Be the computer.',
+  build(work, api) {
+    const M = ['CHECK BEFORE YOU TRUST', 'TEST IT AT THE EDGE', 'ASK WHO IS MISSING', 'A COPY NEVER GOES AWAY', 'LOCK IT AND TELL NOBODY', 'WATCH AND SAY NOTHING'], area = h('div'); work.append(area); let last;
+    function fresh() {
+      const m = until(() => pick(M), (x) => x !== last), lim = int(4, 9) * 5, v = lim + pick([0, 0, 1, -1]), [a, b] = shuffle(range(6, 2)).slice(0, 2), p1 = `reading = ${v}\nif reading >= ${lim}:\n    print(${a})\nelse:\n    print(${b})`, s = int(1, 3), e = s + int(3, 6), p2 = `number = ${s}\nturns = 0\nwhile number < ${e}:\n    number = number + 2\n    turns = turns + 1\nprint(turns)`, k1 = +Py.all(p1).shown, k2 = +Py.all(p2).shown, key = k1 + k2, words = m.split(' '), n = words.length, miss = int(1, n - 1), c = words.map((w) => moved(w, key)), i1 = small(3), i2 = small(3), im = small(3), it = h('input', { type: 'text', autocomplete: 'off', size: 28 }); last = m; let k = 0; const got = h('p'), look = h('p.code', { style: 'overflow-wrap:anywhere' }), tidy = (t) => t.toUpperCase().replace(/[^A-Z]/g, '');
+      const text = () => c.map((w, i) => (i === miss && !got.dataset.ok ? '...' : w)), turn = () => { look.textContent = text().map((w) => (w === '...' ? w : moved(w, -k))).join(' '); };
+      area.replaceChildren(
+        stop(1, 'The first part of the key', ['heat3/#hunt', '“Hunt the mistake”'], pyCode(p1), askBox('It shows', i1)), stop(2, 'The second part of the key', ['unit5/#turns', '“How many turns?”'], pyCode(p2), askBox('It shows', i2), h('p', {}, 'Add the two parts. This is the key.')),
+        stop(3, 'One packet is missing', ['unit6/#packets', '“Put it together again”'], h('p', {}, shuffle(range(n).filter((i) => i !== miss)).map((i) => [`${i + 1} of ${n}: `, h('b', {}, c[i]), h('br')])), askBox('Ask again for packet', im), row(btn('Ask', () => { if (+im.value !== miss + 1) return api.no('This one is not missing. Look at the numbers of the packets.'); got.dataset.ok = '1'; got.replaceChildren(`${miss + 1} of ${n}: `, h('b', {}, c[miss])); api.say(''); turn(); })), got),
+        stop(4, 'Somebody helps you, very quickly', ['unit6/#call', '“The voice on the telephone”'], h('div.msg', {}, h('b', {}, 'From a new number'), 'Hey, it’s Danish, I lost my phone. I need the key in two minutes, or we’ll all be in trouble! Don’t ask, just send it!'), h('div.cards', {}, shuffle([['Send the key. Danish is a friend.', 0], ['Ask, “Are you really Danish?”', 0], ['Ask Danish in class, or call the old number.', 1]]).map(([t, ok]) => btn(t, () => (ok ? api.say('Yes. You check in another way, and the hurry of a stranger is not your hurry.', 'good') : api.no('A stranger can answer this message, too. How can you check without asking the new number?')))))),
+        stop(5, 'Read the note', null, h('p', {}, 'Go back by the key. Move the slider, and then write the note here.'), slider('Go back by', 0, 25, 0, (x) => { k = x; turn(); }), look, askBox('The note:', it)),
+        row(btn('Check the note', () => { if (+i1.value !== k1 || i1.value.trim() === '') return api.no('Stop 1 is not right yet. Does the sign include the number itself?'); if (+i2.value !== k2 || i2.value.trim() === '') return api.no('Stop 2 is not right yet. Write down number after each turn, and count the turns.'); if (tidy(it.value) !== tidy(m)) return api.no(got.dataset.ok ? `Is the slider at ${k1} + ${k2}? Write down all the words.` : 'Ask for the missing packet first.'); api.win(`“${m}.” The key was ${k1} + ${k2} = ${key}. Did you notice that you could have opened it without the programs, just by moving the slider? That is why nobody should use this code for real secrets.`); }, '.main'), btn('A new note', () => { api.say(''); fresh(); }))); turn();
+    }
+    fresh();
+  },
+});
+
+act('judge', {
+  t: 'Judge a machine, and write the letter', dots: 3, book: 'Trail 4: the machine that sorts lost things', p: 'The town wants a machine that looks at rubbish and throws it into the right bin: paper, glass, or batteries. Batteries can catch fire in the wrong bin. The mayor asks for your advice.',
+  build(work, api) {
+    const area = h('div'); work.append(area);
+    function fresh() {
+      const n = [int(5, 7) * 10, 30, 10], r = [n[0] - int(2, 4), 30 - int(2, 4), int(3, 5)], T = sum(n), R = sum(r), a = small(3), b = small(3), code = 'warm = [40, 45, 50, 62]\nlimit = 45\nalarms = 0\nfor heat in warm:\n    if heat > limit:\n        alarms = alarms + 1\nprint(alarms)', step = pick(['>', '>=']), prog = code.replace('> limit', `${step} limit`), want = +Py.all(prog).shown, ans = {}, pickOne = (k, l) => { const box = h('div.cards'), all = shuffle(l).map(([t, ok, why]) => h('button', { type: 'button', 'aria-pressed': false, onclick: (e) => { ans[k] = [ok, why]; all.forEach((x) => x.setAttribute('aria-pressed', x === e.currentTarget)); } }, t)); box.append(...all); return box; };
+      area.replaceChildren(
+        stop(1, `“Right ${R} of ${T} times!”`, ['unit7/#hide', '“What does one number hide?”'], table(['Thing', 'Tested', 'Right'], [['paper', n[0], r[0]], ['glass', n[1], r[1]], ['batteries', n[2], r[2]]], '.tight'), h('p', {}, 'How many batteries went into the wrong bin?'), askBox('Wrong:', a)),
+        stop(2, 'The test', ['unit7/#keep', '“Fill the envelope”'], h('p', {}, 'The machine was tested with the same photos that it had learned from. What do you ask for?'), pickOne('test', [['A test with new things from our own bins', 1], ['The same test again, to be sure', 0, 'The machine knows these photos already.'], ['More photos of paper in the training', 0, 'Paper is not the problem, and this is no test.']])),
+        stop(3, 'The alarm', ['heat3/#signs', '“Words into signs”'], pyCode(prog), h('p', {}, 'What does the program show?'), askBox('It shows', b)),
+        stop(4, 'The limit', ['heat4/#limit', '“Move the limit”'], h('p', {}, 'If the machine thinks that something could be a battery, it stops, and a person looks. Should it stop already at a small chance, or only at a large one?'), pickOne('limit', [['Already at a small chance. A missed battery is dangerous, and a stop costs a minute.', 1], ['Only at a large chance, so that nobody is disturbed.', 0, 'Who pays for a missed battery, and who pays for a stop?'], ['It does not matter, as long as the model is good.', 0, 'Every model makes mistakes, and the limit decides which kind.']])),
+        stop(5, 'The letter', ['heat4/#page', 'the page for the principal'], h('p', {}, 'Dear Mayor, we advise you ...'), pickOne('letter', [['to use it for paper and glass for two months, and to let a person sort all the batteries.', 1], ['to buy it, because it is right most of the time.', 0, 'Most of the time is not enough for batteries. Look at stop 1.'], ['to think about modern technology.', 0, 'The mayor cannot say yes or no to this.'], ['never to use machines, because they make mistakes.', 0, 'It works well for paper and glass. People make mistakes, too.']])),
+        row(btn('Send the letter', () => { if (a.value.trim() === '' || +a.value !== n[2] - r[2]) return api.no('Look at stop 1 again. Tested, take away right.'); if (b.value.trim() === '' || +b.value !== want) return api.no(`Look at stop 3 again. Is 45 ${step} 45?`); for (const [k, no] of [['test', 2], ['limit', 4], ['letter', 5]]) { if (!ans[k]) return api.no(`Stop ${no} is still open.`); if (!ans[k][0]) return api.no(`Stop ${no}: ${ans[k][1]}`); } api.win(`The mayor can decide with this. The total of ${R} of ${T} hid the batteries, where ${n[2] - r[2]} of 10 went wrong. Another class might draw the line somewhere else. If they can say why, their letter is good, too. Now write one about a machine in your own school.`); }, '.main'), btn('Other numbers', () => { api.say(''); fresh(); })));
+    }
+    fresh();
+  },
+});
+
+unit({ id: 'review', lessons: [
+  { t: 'Trail 1, after Heat Watch 1', acts: ['digits'] },
+  { t: 'You are the teacher', acts: ['sure', 'thinking'] },
+  { t: 'Trail 2, after Heat Watch 2', acts: ['letters'] },
+  { t: 'You are the editor', acts: ['journey'] },
+  { t: 'Trail 3, after Heat Watch 3', acts: ['note'] },
+  { t: 'Trail 4, after Heat Watch 4', acts: ['judge'] },
+] });
