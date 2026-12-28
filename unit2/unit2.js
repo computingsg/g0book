@@ -28,7 +28,7 @@ act('colour', {
   t: 'Take the colour away', dots: 1, book: '“Try it” b: green and red',
   p: 'Some people cannot tell certain colours apart, and a black and white printout has no colour at all. Which of these four still tell you everything? Choose first. Then take the colour away.',
   build(work, api) {
-    const dot = (c, t = '') => h('span', { style: `display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:${c};color:#fff;font-weight:700` }, t), G = '#2E8B57', X = '#D0453B';
+    const dot = (c, t = '') => h('span', { style: `display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:${c};color:#fff;font-weight:700` }, t), G = '#26804F', X = '#D0453B';
     const signs = [['Quiz results', h('div', {}, h('p', {}, dot(G), ' Question 1'), h('p', {}, dot(X), ' Question 2'), h('p', {}, dot(G), ' Question 3')), false, 'All three dots look the same now.'],
       ['Toilet doors', h('div', {}, h('p', {}, dot(G, '✓'), ' Free'), h('p', {}, dot(X, '✗'), ' In use')), true, 'The tick, the cross and the words still work.'],
       ['Which line goes to the beach?', svg(230, 90, { style: 'width:100%', 'aria-label': 'A map with two crossing lines' }, g('path', { d: 'M10 20L220 70', stroke: G, 'stroke-width': 10 }), g('path', { d: 'M10 70L220 20', stroke: X, 'stroke-width': 10 }), g('text', { x: 10, y: 88, 'font-size': 13 }, 'The green line goes to the beach.')), false, 'The words say “green”, and you cannot see which line that is.'],

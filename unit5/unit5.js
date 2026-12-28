@@ -85,7 +85,7 @@ act('spaces', {
 });
 
 act('doors', {
-  t: 'Open every door', dots: 2, ab: '“At the ticket window”', book: '“Test every path once, and both sides of every edge”, and puzzle 7',
+  t: 'Open every door', dots: 2, ab: '“At the ticket window”', book: '“Test every path once, and test both sides of every edge”, and puzzle 7',
   p: 'A program has three doors. You may type only four numbers. Open each door at least once, and test both sides of both edges.',
   build(work, api) {
     let hi, lo, tests; const area = h('div'); work.append(area);

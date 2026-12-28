@@ -191,7 +191,7 @@ const pyFault = (e) => h('div.fault', {}, h('b', {}, `Line ${e.line}`), h('br'),
 const showValue = (v) => (Py.type(v) === 'function' ? 'steps with a name' : Py.repr(v));
 // A program with Run and Step. edit: the student may change it. onend(result, code) runs when the program is over.
 function pyBox({ code, edit = true, step = true, onend, label = 'Your program', typed }) {
-  const nums = h('div.gut', { 'aria-hidden': 'true' }), area = edit ? h('textarea', { spellcheck: false, autocapitalize: 'off', autocomplete: 'off', wrap: 'off', 'aria-label': label }) : null, shut = h('div'), screen = h('div.screen', { 'aria-live': 'polite', 'aria-label': 'Screen' }), vars = h('div.vars'), bar = h('div.btns');
+  const nums = h('div.gut', { 'aria-hidden': 'true' }), area = edit ? h('textarea', { spellcheck: false, autocapitalize: 'off', autocomplete: 'off', wrap: 'off', 'aria-label': label }) : null, shut = h('div'), screen = h('div.screen', { role: 'log', 'aria-live': 'polite', 'aria-label': 'Screen' }), vars = h('div.vars'), bar = h('div.btns');
   let gen = null, timer = 0; const e = h('div.pybox');
   const text = () => (edit ? area.value : code), clean = () => text().replace(/\s+$/, '');
   const lines = (at, cls) => { if (edit) nums.replaceChildren(...text().split('\n').map((_, i) => h(`span${i + 1 === at ? cls : ''}`, {}, i + 1))); else shut.querySelectorAll('li').forEach((l, i) => { l.className = i + 1 === at ? cls.slice(1) : ''; }); };

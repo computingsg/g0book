@@ -139,7 +139,7 @@ act('packets', {
 });
 
 act('lossy', {
-  t: 'Ask for one, or send it all again?', dots: 3, ab: '“Say it twice, or ask again?”', book: 'The question about Kaya’s phone, and “If a packet is lost”',
+  t: 'Ask for one, or send it all again?', dots: 3, ab: '“Say it twice, or ask again?”', book: 'The question about Kaya’s phone, and “A packet is lost”',
   p: ['A photo is cut into 20 packets. On the way, some get lost. Rule A sends all 20 again until one round arrives without a gap. Rule B asks only for the missing ones.', 'Send the photo a few hundred times with each rule. At which loss does Rule A become hopeless?'],
   build(work, api) {
     let loss = 5; const seen = new Map(), out = h('div'), ask = h('div'), lost = (n) => range(n).filter(() => Math.random() * 100 < loss).length;

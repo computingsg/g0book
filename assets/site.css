@@ -17,7 +17,7 @@ a { color: var(--main); }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 .logo { font-weight: 500; font-size: 17px; text-decoration: none; color: inherit; }
 .logo b { color: #E50A2A; font-weight: 700; }
-.band .logo b { color: #FFD9A8; }
+.band .logo b { color: #FFF1E0; }
 .band { background: var(--main); color: #fff; padding: 18px 0 22px; }
 .band a { color: #fff; }
 .band p { margin: 6px 0 0; }

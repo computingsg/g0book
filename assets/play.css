@@ -54,8 +54,9 @@
 .creatures { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; } .creatures button { padding: 4px; display: grid; justify-items: center; font-size: 14px; } .creatures button svg { width: 66px; } .creatures .out { opacity: .22; }
 @media (max-width: 640px) {
   .act { padding: 16px 14px 12px; } .side { grid-template-columns: 1fr; } .unithero .shade { background: rgba(8, 60, 60, .82); padding-bottom: 24px; } .unithero p { font-size: 17px; }
-  #lessons { grid-template-columns: repeat(2, 1fr); gap: 6px; } #lessons a { font-size: 13.5px; padding: 8px 9px; gap: 7px; } #lessons small { font-size: 12px; }
+  #lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } #lessons a { font-size: 13.5px; padding: 8px 9px; gap: 7px; min-width: 0; overflow-wrap: anywhere; } #lessons a b { flex: none; overflow-wrap: normal; } #lessons small { font-size: 12px; }
 }
+@media (max-width: 400px) { #lessons a { flex-direction: column; gap: 1px; } }
 /* Python */
 .py, .edit2, .screen, .act .scr, .act textarea { font: 500 16px/1.6 ui-monospace, "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospace; }
 .py { background: #F6F8FA; border: 1.5px solid var(--line); border-radius: 10px; margin: 10px 0; padding: 9px 12px 9px 46px; overflow-x: auto; max-width: 640px; } .py li::marker { color: var(--grey); font-size: 13.5px; } .py code { white-space: pre; font: inherit; background: none; padding: 0; } .py li.now, .gut .now { background: #FFE9A8; } .py li.bad, .gut .bad { background: #F8C9CF; }
