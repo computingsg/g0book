@@ -190,14 +190,14 @@ const pyNote = (e) => NOTES[e.kind] || (/closed|unterminated/.test(e.message) ? 
 const pyFault = (e) => h('div.fault', {}, h('b', {}, `Line ${e.line}`), h('br'), `${e.kind}: ${e.message}`, h('p', {}, pyNote(e)));
 const showValue = (v) => (Py.type(v) === 'function' ? 'steps with a name' : Py.repr(v));
 // A program with Run and Step. edit: the student may change it. onend(result, code) runs when the program is over.
-function pyBox({ code, edit = true, step = true, onend, label = 'Your program', typed }) {
+function pyBox({ code, first, edit = true, step = true, onend, label = 'Your program', typed }) {
   const nums = h('div.gut', { 'aria-hidden': 'true' }), area = edit ? h('textarea', { spellcheck: false, autocapitalize: 'off', autocomplete: 'off', wrap: 'off', 'aria-label': label }) : null, shut = h('div'), screen = h('div.screen', { role: 'log', 'aria-live': 'polite', 'aria-label': 'Screen' }), vars = h('div.vars'), bar = h('div.btns');
   let gen = null, timer = 0; const e = h('div.pybox');
   const text = () => (edit ? area.value : code), clean = () => text().replace(/\s+$/, '');
   const lines = (at, cls) => { if (edit) nums.replaceChildren(...text().split('\n').map((_, i) => h(`span${i + 1 === at ? cls : ''}`, {}, i + 1))); else shut.querySelectorAll('li').forEach((l, i) => { l.className = i + 1 === at ? cls.slice(1) : ''; }); };
   const size = () => { if (edit) area.rows = Math.max(3, text().split('\n').length); };
   if (edit) {
-    area.value = code; area.addEventListener('input', () => { size(); halt(); });
+    area.value = first ?? code; area.addEventListener('input', () => { size(); halt(); });
     area.addEventListener('keydown', (k) => { // Enter keeps the spaces of the line above, and adds four after a colon
       const a = area.selectionStart, before = area.value.slice(0, a), line = before.slice(before.lastIndexOf('\n') + 1);
       if (k.key === 'Enter' && !k.isComposing) { k.preventDefault(); put(`\n${/^ */.exec(line)[0]}${/:\s*$/.test(line) ? '    ' : ''}`); }
@@ -231,18 +231,31 @@ function pyBox({ code, edit = true, step = true, onend, label = 'Your program', 
   e.append(edit ? h('div.edit2', {}, nums, area) : shut, bar, vars, h('div.labelled', {}, h('span.lab', {}, 'Screen'), screen)); size(); lines(0, ''); draw(false); return e;
 }
 // Small programs to write or to mend, one after another. Each has { t, code, tests: [{ typed, want }], need, why }. want is the text on the screen, or a function that says if a result is right.
+// also: [{ swap: [[old, new], ...], want }] runs the same program again with other values, so that only a program that works them out is right.
+// old is a piece of the starting program. Spaces and the kind of quote marks do not matter. If it is gone, the student hears x.leave.
+const pieceOf = (s, flags = 'g') => new RegExp((/^\w/.test(s) ? '\\b' : '') + (s.match(/"[^"]*"|\w+|\S/g) || []).map((t) => (t[0] === '"' ? `["']${t.slice(1, -1).replace(/[^\w\s]/g, '\\$&')}["']` : t.replace(/\W/g, '\\$&'))).join('[ \\t]*') + (/\w$/.test(s) ? '(?![\\w.])' : ''), flags);
+function otherValues(x, code) {
+  for (const a of x.also || []) {
+    let c = code; for (const [from, to] of a.swap) { if (!pieceOf(from).test(c)) return x.leave || `Leave ${from} in the program as it was. Something else is wrong.`; c = c.replace(pieceOf(from), () => to); }
+    const r = Py.all(c), clean = (s) => s.split('\n').map((l) => l.trimEnd()).join('\n').trim(), saw = r.error ? `stops in line ${r.error.line}` : r.never ? 'does not stop' : `shows ${clean(r.shown).replace(/\n/g, ' / ') || 'nothing'}`;
+    if (r.error || r.never || r.waits || clean(r.shown) !== a.want) return `It is right with these values. Now we tried ${a.swap.map((s) => s[1]).join(' and ')}. It should show ${a.want.replace(/\n/g, ' / ')}, but your program ${saw}. Let Python work it out from what is in the program.`;
+  }
+  return null;
+}
 function challenges(work, api, list) {
-  const solved = new Set(), area = h('div'), nav = list.length > 1 ? h('div.seg', { role: 'group', 'aria-label': 'Tasks' }) : null; if (nav) work.append(nav); work.append(area);
+  const solved = new Set(), drafts = new Map(); let now = null;
+  const area = h('div'), nav = list.length > 1 ? h('div.seg', { role: 'group', 'aria-label': 'Tasks' }) : null; if (nav) work.append(nav); work.append(area);
   const tidy = (s) => s.split('\n').map((l) => l.trimEnd()).join('\n').trim();
   function open(k) {
-    const x = list[k], out = h('div'), box = pyBox({ code: x.code }); api.say('');
+    if (now) drafts.set(now.k, now.box.code);
+    const x = list[k], out = h('div'), box = pyBox({ code: x.code, first: drafts.get(k) }); now = { k, box }; api.say('');
     nav?.replaceChildren(...list.map((_, i) => h('button', { type: 'button', 'aria-pressed': i === k, onclick: () => open(i) }, `Task ${i + 1}${solved.has(i) ? ' ✓' : ''}`)));
     const check = () => {
       const code = box.code, rows = [], plain = x.tests.every((t) => !t.typed?.length); let bad = 0, fault = null;
       for (const t of x.tests) { const r = Py.all(code, t.typed || []); fault ||= r.error; const ok = !r.error && !r.never && !r.waits && (typeof t.want === 'function' ? t.want(r) : tidy(r.shown) === tidy(t.want)); if (!ok) bad++; const saw = r.error ? `Error in line ${r.error.line}: ${r.error.kind}` : r.never ? 'It does not stop' : r.waits ? 'It asks once more' : tidy(r.shown) || 'nothing'; const tr = h('tr', {}, plain ? null : h('td', {}, t.typed.map((v) => (v === '' ? 'only Enter' : v.trim() === v ? v : `“${v}”`)).join(', then ')), h('td.scr', {}, t.goal || (typeof t.want === 'string' ? tidy(t.want) : '')), h('td.scr', {}, saw), h('td', {}, ok ? '✓' : '✗')); if (!ok) tr.className = 'miss'; rows.push(tr); }
       out.replaceChildren(table([...(plain ? [] : ['Typed']), 'It should show', 'It shows', ''], rows));
       if (bad) return api.no(fault ? `Python stops in line ${fault.line}. ${pyNote(fault)}` : x.hint || 'Look at the first red row. Run the program step by step with it.');
-      const more = x.need?.(code); if (more) return api.no(more);
+      const more = otherValues(x, code) || x.need?.(code); if (more) return api.no(more);
       solved.add(k); nav?.children[k].replaceChildren(`Task ${k + 1} ✓`); const left = list.length - solved.size;
       if (left) { api.say(`${x.why} ${left === 1 ? 'One more task.' : `${left} more tasks.`}`, 'good'); if (k + 1 < list.length) out.append(row(btn('Next task', () => open(k + 1), '.main'))); } else api.win(x.why);
     };

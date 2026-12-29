@@ -542,14 +542,14 @@ act('clap', {
       return [['One part of the rhythm repeats', (h2(L) === t(L) && L !== blank) || (h2(R) === t(R) && R !== blank)], ['Both sides land together at least once', any((a, b) => a === '1' && b === '1')], ['There is a beat when nobody claps', any((a, b) => a === '0' && b === '0')], ['Each side plays something of its own', L !== R && L !== blank && R !== blank]]; };
     function update() {
       const c = checks(); list.replaceChildren(...c.map(([t, y]) => h('li', {}, `${y ? '✓' : '○'} ${t}`)));
-      const link = `#clap=${L}${R}`; if (L !== blank || R !== blank) history.replaceState(null, '', link);
+      const link = `#clap=${L}${R}`; if (L !== blank || R !== blank) history.replaceState(null, '', link); else if (location.hash.startsWith('#clap=')) history.replaceState(null, '', '#clap');
       c.every((x) => x[1]) ? api.win('Your clap passes all four checks. Now the real test: give it to somebody who was not here, and say nothing.') : api.say('');
     }
     const sheet = () => {
       const paper = document.querySelector('.paper'); paper.replaceChildren(h('h2', {}, name.value.trim() || 'Our clap'), h('p.lab', {}, 'Left side'), beats(L), h('p.lab', {}, 'Right side'), beats(R, { colour: 1 }), h('p', {}, 'A coloured box means one clap. An empty box means wait for one beat.'), h('p', {}, `Play all 16 beats ${some(+times.querySelector('select').value, 'time')}. Speed: ${tempo.querySelector('option:checked').textContent}. Stop after the last beat.`), h('p', {}, 'They stopped or guessed at: ______________________________'), h('p', {}, 'I changed: ______________________________'), h('p', {}, 'Made with G0 Computing (The Missing Years), computing.sg/g0book'));
       document.body.classList.add('sheeting'); print(); document.body.classList.remove('sheeting');
     };
-    work.append(labelled('Left side', left), labelled('Right side', right), h('div.fields', {}, name, times, tempo), row(playButton('Play both sides', () => [L, R], (i) => { left.now(i); right.now(i); }, { sounds: [0, 1] }), btn('Print the sheet', sheet), btn('Copy the link', async () => { try { await navigator.clipboard.writeText(location.href); api.say('Copied. The link holds your clap.'); } catch { api.say('Copy the address of this page. It holds your clap.'); } }), btn('Clear', () => { L = R = blank; left.bits = L; right.bits = R; update(); })), list); update();
+    work.append(labelled('Left side', left), labelled('Right side', right), h('div.fields', {}, name, times, tempo), row(playButton('Play both sides', () => [L, R], (i) => { left.now(i); right.now(i); }, { sounds: [0, 1] }), btn('Print the sheet', sheet), btn('Copy the link', async () => { if (L === blank && R === blank) return api.no('Your clap is still empty. Choose some beats first.'); try { await navigator.clipboard.writeText(location.href); api.say('Copied. The link holds the beats. Tell your friend the speed, and how many times to play it.'); } catch { api.say('Copy the address of this page. It holds the beats. Tell your friend the speed, and how many times to play it.'); } }), btn('Clear', () => { L = R = blank; left.bits = L; right.bits = R; update(); })), list); update();
   },
 });
 

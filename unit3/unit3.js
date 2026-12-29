@@ -105,7 +105,7 @@ act('light', {
 // ================================================================ lesson 3
 act('budget', {
   t: 'A thousand bytes for one face', dots: 2, book: '“How sharp is sharp enough?” and “Do it”: walk backwards', ab: '“The same storage, three pictures”',
-  p: 'You can choose two things: how many pixels, and how many bits for each pixel. A friend has 1,000 bytes left this month. Find the picture that you would send.',
+  p: 'You can choose two things: how many pixels, and how many bits for each pixel. We count only the pixels here, and we do not squeeze the file. A friend has 1,000 bytes left this month. Find the picture that you would send.',
   build(work, api) {
     let n = 8, bits = 8, far = false; const c = h('canvas', { width: 64, height: 64, role: 'img', 'aria-label': 'Kaya’s face, in the detail that you chose' }), out = h('div'), img = new Image();
     const draw = () => {

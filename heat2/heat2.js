@@ -3,7 +3,7 @@
 
 act('levels', {
   t: 'Mend the thermometer', dots: 2, book: '“Try it” a to c, and puzzle 3: never hot', ab: '“Three letters” and “Say it with 25 lights”',
-  p: ['This micro:bit should show three pictures. For 35 or more: rest. For 31 to 34: drink. Below 31: play. The sensor gives whole numbers.', 'It never shows “rest”. Find out why, and mend it. You may also draw your own pictures.'],
+  p: ['This micro:bit should show three pictures. For 35 or more: rest. For 31 to 34: drink. Below 31: play. The sensor gives whole numbers.', 'It never shows “rest”. Find out why, and mend it. You may also draw your own pictures. The numbers are only samples.'],
   build(work, api) {
     const icons = { rest: '0111010001101011000101110', drink: '1111110001100010111001110', play: '0000101010111110111001010' }, tests = [24, 30, 31, 33, 34, 35, 40], want = (t) => (t >= 35 ? 'rest' : t >= 31 ? 'drink' : 'play');
     const Q = [{ n: 30, s: 'drink' }, { n: 34, s: 'rest' }]; let t = 33; const board = h('div'), prog = h('div'), out = h('div');
