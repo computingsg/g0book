@@ -70,3 +70,7 @@
 @media print {
   body.sheeting .paper { display: block; text-align: left; } body.sheeting main > *:not(.paper), body.sheeting .unithero, body.sheeting footer { display: none !important; } .b { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+/* a chart's points as a table, and words only for a screen reader */
+.data { margin: 12px 0; } .data .t :is(th, td) { padding: 6px 8px; } .data .t tr.hot th { background: var(--cream); } .data summary { cursor: pointer; font-weight: 600; padding: 10px 0; } .data th button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 6px 0; min-height: 36px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; } .data th[aria-sort=ascending] button::after { content: ' ↓'; } .data tbody th { font-weight: 500; }
+.sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 360px) { .data .t :is(th, td) { padding: 6px 4px; font-size: 15px; } }
